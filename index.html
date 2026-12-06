@@ -1,1599 +1,332 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markus Yuan D. Vindua | Akatsuki Shinobi Portfolio</title>
-  <meta name="description" content="Akatsuki & Sharingan themed developer portfolio of Markus Yuan D. Vindua featuring Lab Tasks Submission Bin and interactive effects." />
-
-  <!-- Google Fonts: Cinzel (Shinobi Display), Rajdhani (Tech/HUD), Inter (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#07070b',
-            charcoal: '#12121a',
-            crimson: {
-              DEFAULT: '#d90429',
-              bright: '#ff1e42',
-              dark: '#8d0019'
-            }
-          },
-          fontFamily: {
-            cinzel: ['Cinzel', 'serif'],
-            rajdhani: ['Rajdhani', 'sans-serif'],
-            inter: ['Inter', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Custom Animations, Sharingan Effects, & Scrollbar Styling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Markus Yuan D. Vindua | Naruto Shippuden-inspired student portfolio">
+  <title>Markus Yuan D. Vindua | Shinobi Portfolio</title>
   <style>
-    :root {
-      --crimson: #d90429;
-      --crimson-bright: #ff1e42;
-      --obsidian: #07070b;
-      --charcoal: #12121a;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+    :root{--bg:#09090d;--panel:#121219;--panel2:#191923;--red:#d51f32;--red2:#ff4052;--text:#f4f0ee;--muted:#a6a0a5;--line:rgba(255,255,255,.1);--gold:#c5a36b}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 80% 15%,rgba(213,31,50,.15),transparent 28%),radial-gradient(circle at 10% 75%,rgba(119,0,15,.13),transparent 25%),linear-gradient(135deg,#09090d,#0d0c12 55%,#09090d)}
+    a{color:inherit;text-decoration:none}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:rgba(9,9,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .brand{font:700 1rem Cinzel,serif;letter-spacing:2px}.brand span{color:var(--red2)}
+    .navlinks{display:flex;gap:25px;font-size:.82rem;color:var(--muted)}.navlinks a:hover{color:var(--red2)}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:130px 10% 80px;position:relative}
+    .eyebrow{color:var(--red2);font-size:.76rem;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+    h1{font:800 clamp(2.8rem,6vw,5.7rem)/1.03 Cinzel,serif;margin:18px 0 20px;letter-spacing:-2px}
+    h1 span{color:var(--red2);text-shadow:0 0 28px rgba(213,31,50,.3)}
+    .hero p{max-width:580px;color:var(--muted);font-size:1.02rem}
+    .actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+    .btn{padding:12px 21px;border:1px solid var(--red);background:var(--red);border-radius:4px;font-weight:800;font-size:.82rem;letter-spacing:.5px;transition:.25s;cursor:pointer;color:white}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #d51f3240;background:var(--red2)}
+    .btn.ghost{background:transparent;border-color:var(--line)}.btn.ghost:hover{border-color:var(--red2)}
 
-    body {
-      background-color: var(--obsidian);
-      color: #f3f4f6;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
+    /* HERO INTERACTIVE SHARINGAN (3-TOMOE -> MADARA ETERNAL MANGEKYO) */
+    .eye-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:390px;gap:18px}
+    .orbit{position:absolute;width:370px;height:370px;border:1px dashed #d51f3266;border-radius:50%;animation:spin 24s linear infinite;pointer-events:none}
+    .orbit:after{content:"";position:absolute;top:25px;left:45px;width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 15px var(--red2)}
+    .madara-btn{position:relative;width:min(310px,70vw);aspect-ratio:1;border-radius:50%;padding:0;border:0;background:transparent;cursor:pointer;outline:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .45s ease;filter:drop-shadow(0 0 24px rgba(194,14,46,.35))}
+    .madara-btn:hover{transform:scale(1.04);filter:drop-shadow(0 0 38px rgba(255,46,76,.62))}
+    .madara-btn:active{transform:scale(.96)}
+    .madara-btn.active{filter:drop-shadow(0 0 56px rgba(255,30,60,.95))}
+    .madara-btn svg{width:100%;height:100%;display:block;overflow:visible}
 
-    /* Custom Dark Crimson Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #07070b;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #590011;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d90429;
-    }
+    /* Layer transitions between 3-Tomoe and Madara Eternal Mangekyo */
+    .madara-btn .tomoe-layer,.madara-btn .madara-layer{transform-origin:250px 250px;transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+    .madara-btn .tomoe-layer{opacity:1;transform:rotate(0deg) scale(1)}
+    .madara-btn .madara-layer{opacity:0;transform:rotate(-220deg) scale(.3)}
+    .madara-btn.active .tomoe-layer{opacity:0;transform:rotate(220deg) scale(.3)}
+    .madara-btn.active .madara-layer{opacity:1;transform:rotate(0deg) scale(1)}
+    .madara-btn.active .madara-spin{transform-origin:250px 250px;animation:spin 16s .65s linear infinite}
 
-    /* Sharingan Rotation Keyframes */
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinFast {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .madara-btn .pulse-ring{transform-origin:250px 250px;opacity:0;transition:opacity .4s ease}
+    .madara-btn.active .pulse-ring{opacity:1;animation:ringPulse 2.2s ease-in-out infinite}
+    .eye-status{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);transition:color .3s ease}
+    .madara-btn.active + .eye-status{color:var(--red2);text-shadow:0 0 12px rgba(255,64,82,.55)}
 
-    .sharingan-wheel {
-      transform-origin: center;
-      animation: spinSlow 14s linear infinite;
-      transition: filter 0.35s ease, transform 0.35s ease;
-    }
+    .scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:3px;color:#777}
+    section{padding:90px 10%;scroll-margin-top:70px}.section-head{margin-bottom:35px}.section-head h2{font:700 clamp(1.8rem,4vw,2.8rem) Cinzel,serif;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .panel{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);padding:28px;border-radius:8px;transition:.3s}
+    .panel:hover{border-color:#d51f3277;transform:translateY(-5px);box-shadow:0 15px 35px #0006}
+    .panel h3{font:600 1.15rem Cinzel,serif;margin-top:0}.panel p{color:var(--muted);margin-bottom:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:15px;background:#0c0c12;border:1px solid var(--line);text-align:center;border-radius:5px}.stat strong{display:block;color:var(--red2);font:700 1.4rem Cinzel,serif}.stat span{font-size:.72rem;color:var(--muted)}
+    .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .lab-card{position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column}
+    .lab-card:before{content:"";position:absolute;right:-35px;top:-45px;width:130px;height:130px;border:1px solid #d51f3244;border-radius:50%;box-shadow:0 0 0 15px #d51f3210,0 0 0 30px #d51f3208}
+    .lab-number{color:var(--red2);font-size:.72rem;font-weight:800;letter-spacing:2px}
+    .lab-card h3{margin:10px 0 6px}.lab-card p{color:var(--muted);font-size:.88rem;flex:1}
+    .lab-card a{color:#ff6674;font-size:.8rem;font-weight:700;margin-top:12px;transition:.2s}.lab-card a:hover{letter-spacing:1px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-list{display:grid;gap:12px}.contact-item{padding:13px 15px;background:#0c0c12;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:.9rem}.contact-item b{color:var(--text);margin-right:8px}
+    footer{padding:28px 10%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:.75rem}
+    .akatsuki{color:var(--red2)}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 
-    .sharingan-container:hover .sharingan-wheel {
-      animation: spinFast 2.4s linear infinite;
-    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes ringPulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.06);opacity:.95}}
 
-    .sharingan-container:hover .sharingan-glow {
-      filter: drop-shadow(0 0 28px rgba(255, 30, 66, 0.9)) drop-shadow(0 0 55px rgba(217, 4, 41, 0.55));
-    }
+    @media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:140px}.hero p{margin:auto}.actions{justify-content:center}.eye-wrap{min-height:340px}.labs{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.nav{padding:14px 5%}.menu{display:block}.navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#0d0c12;padding:20px 7%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}section{padding:70px 6%}.hero{padding-left:6%;padding-right:6%}.about-grid,.contact-grid{grid-template-columns:1fr}.labs{grid-template-columns:1fr}.orbit{width:300px;height:300px}.eye-wrap{min-height:320px}.stats{grid-template-columns:repeat(3,1fr)}}
 
-    .sharingan-glow {
-      filter: drop-shadow(0 0 16px rgba(217, 4, 41, 0.65));
-      transition: filter 0.4s ease;
-    }
+    /* DUAL ITACHI SHARINGAN INTRO (EYES ONLY, NO ITACHI TEXT) */
+    .mangekyo-gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 48%,#29030b 0%,#090206 52%,#020102 88%);transition:opacity .75s ease,visibility .75s ease}
+    .mangekyo-gate.activating{background:radial-gradient(circle at 50% 48%,#630519 0%,#140107 55%,#020102 90%);transition:background .35s ease}
+    .mangekyo-gate.leave{opacity:0;visibility:hidden;pointer-events:none}
+    .mangekyo-gate:before{content:"";position:absolute;width:min(94vw,1060px);height:min(46vw,480px);border:1px solid #a80c2828;border-radius:50%;box-shadow:0 0 90px #c0003024,inset 0 0 90px #c0003018;animation:gatePulse 4s ease-in-out infinite}
+    .mangekyo-pair{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px);z-index:1;padding:0 5vw;transition:transform .85s cubic-bezier(.22,1,.36,1)}
+    .mangekyo-gate.activating .mangekyo-pair{transform:scale(1.4)}
+    .mangekyo-eye{width:min(38vw,330px);aspect-ratio:1;position:relative;filter:drop-shadow(0 0 28px #e00035b5);animation:eyeArrival 1.1s cubic-bezier(.16,.8,.2,1) both;transition:filter .35s ease}
+    .mangekyo-eye.right{animation-delay:.12s}
+    .mangekyo-gate.activating .mangekyo-eye{filter:drop-shadow(0 0 60px #ff1a45) brightness(1.3)}
+    .mangekyo-eye svg{width:100%;height:100%;display:block;overflow:visible}
+    .mangekyo-eye .itachi-blades{transform-origin:250px 250px;animation:itachiIdleSpin 20s linear infinite}
+    .mangekyo-gate.activating .itachi-blades{animation:itachiClickSpin .8s cubic-bezier(.4,0,.2,1) forwards}
+    .gate-flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle,rgba(255,24,62,.5) 0%,rgba(130,0,22,.85) 65%,#050103 100%);opacity:0;pointer-events:none;transition:opacity .45s ease}
+    .mangekyo-gate.activating .gate-flash{opacity:1}
+    .gate-caption{position:absolute;z-index:3;bottom:8vh;width:100%;text-align:center;opacity:0;animation:hintAppear .7s 1.1s forwards;transition:opacity .25s ease}
+    .mangekyo-gate.activating .gate-caption{opacity:0 !important}
+    .gate-hint{color:#b94659;font:600 .68rem Inter,Arial,sans-serif;letter-spacing:.42em}
 
-    /* Genjutsu Click Ripple Animation */
-    @keyframes genjutsuRipple {
-      0% {
-        transform: scale(0.85);
-        opacity: 0.95;
-        box-shadow: 0 0 0 0 rgba(255, 30, 66, 0.85), inset 0 0 30px rgba(255, 30, 66, 0.6);
-      }
-      100% {
-        transform: scale(2.6);
-        opacity: 0;
-        box-shadow: 0 0 40px 20px rgba(217, 4, 41, 0), inset 0 0 0 rgba(217, 4, 41, 0);
-      }
-    }
-
-    .genjutsu-ripple-active {
-      animation: genjutsuRipple 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Screen Genjutsu Vignette Pulse */
-    @keyframes screenGenjutsu {
-      0% { opacity: 0; }
-      25% { opacity: 0.65; }
-      100% { opacity: 0; }
-    }
-    .screen-genjutsu-pulse {
-      animation: screenGenjutsu 0.9s ease-out forwards;
-    }
-
-    /* Card Watermark Sharingan Hover Spin */
-    .lab-bin-card .card-sharingan-watermark {
-      opacity: 0.05;
-      transform: rotate(0deg) scale(0.95);
-      transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .lab-bin-card:hover .card-sharingan-watermark {
-      opacity: 0.22;
-      transform: rotate(120deg) scale(1.08);
-    }
-
-    /* Audio Visualizer Bars */
-    @keyframes eqPulse1 { 0%, 100% { height: 25%; } 50% { height: 95%; } }
-    @keyframes eqPulse2 { 0%, 100% { height: 60%; } 50% { height: 20%; } }
-    @keyframes eqPulse3 { 0%, 100% { height: 35%; } 50% { height: 100%; } }
-    @keyframes eqPulse4 { 0%, 100% { height: 80%; } 50% { height: 30%; } }
-
-    .eq-playing .eq-bar-1 { animation: eqPulse1 0.75s ease-in-out infinite; }
-    .eq-playing .eq-bar-2 { animation: eqPulse2 0.55s ease-in-out infinite; }
-    .eq-playing .eq-bar-3 { animation: eqPulse3 0.85s ease-in-out infinite; }
-    .eq-playing .eq-bar-4 { animation: eqPulse4 0.65s ease-in-out infinite; }
-
-    /* Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Crimson Range Slider */
-    input[type="range"].crimson-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(255, 255, 255, 0.14);
-      height: 4px;
-      border-radius: 9999px;
-      outline: none;
-    }
-    input[type="range"].crimson-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
-      border-radius: 9999px;
-      background: #ff1e42;
-      cursor: pointer;
-      box-shadow: 0 0 8px rgba(255, 30, 66, 0.85);
-    }
+    @keyframes eyeArrival{0%{opacity:0;transform:scale(.55) rotate(-35deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+    @keyframes itachiIdleSpin{to{transform:rotate(360deg)}}
+    @keyframes itachiClickSpin{0%{transform:rotate(0deg) scale(1)}100%{transform:rotate(720deg) scale(1.16)}}
+    @keyframes gatePulse{0%,100%{transform:scale(.95);opacity:.4}50%{transform:scale(1.04);opacity:.85}}
+    @keyframes hintAppear{to{opacity:.9}}
+    @media(max-width:600px){.mangekyo-pair{gap:18px}.mangekyo-eye{width:41vw}}
+    @media(prefers-reduced-motion:reduce){.mangekyo-eye,.mangekyo-eye .itachi-blades,.mangekyo-gate:before,.madara-btn.active .madara-spin{animation:none}.gate-caption{opacity:.9}}
   </style>
 </head>
+<body>
 
-<body class="bg-obsidian text-gray-100 antialiased selection:bg-crimson selection:text-white relative">
+  <!-- INTRO: TWO CIRCULAR ITACHI MANGEKYO SHARINGAN EYES ONLY -->
+  <div class="mangekyo-gate" id="mangekyoGate" aria-label="Mangekyo Sharingan intro">
+    <div class="mangekyo-pair" aria-hidden="true">
+      <!-- LEFT EYE -->
+      <div class="mangekyo-eye left">
+        <svg viewBox="0 0 500 500" role="img">
+          <defs>
+            <radialGradient id="itachiRedL">
+              <stop offset="0%" stop-color="#d40e1f"/>
+              <stop offset="72%" stop-color="#b80918"/>
+              <stop offset="100%" stop-color="#8c0410"/>
+            </radialGradient>
+          </defs>
+          <circle cx="250" cy="250" r="236" fill="url(#itachiRedL)" stroke="#070507" stroke-width="18"/>
+          <g class="itachi-blades">
+            <g fill="#070507">
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z"/>
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z" transform="rotate(120 250 250)"/>
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z" transform="rotate(240 250 250)"/>
+              <circle cx="250" cy="250" r="64"/>
+            </g>
+            <circle cx="250" cy="250" r="30" fill="#bd0a19"/>
+          </g>
+        </svg>
+      </div>
 
-  <!-- Full-Viewport Animated Canvas: Floating Akatsuki Red Clouds + Glowing Chakra Embers -->
-  <canvas id="chakraCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <!-- RIGHT EYE -->
+      <div class="mangekyo-eye right">
+        <svg viewBox="0 0 500 500" role="img">
+          <defs>
+            <radialGradient id="itachiRedR">
+              <stop offset="0%" stop-color="#d40e1f"/>
+              <stop offset="72%" stop-color="#b80918"/>
+              <stop offset="100%" stop-color="#8c0410"/>
+            </radialGradient>
+          </defs>
+          <circle cx="250" cy="250" r="236" fill="url(#itachiRedR)" stroke="#070507" stroke-width="18"/>
+          <g class="itachi-blades">
+            <g fill="#070507">
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z"/>
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z" transform="rotate(120 250 250)"/>
+              <path d="M 222 232 C 185 155, 206 72, 286 24 C 248 82, 252 152, 282 224 Z" transform="rotate(240 250 250)"/>
+              <circle cx="250" cy="250" r="64"/>
+            </g>
+            <circle cx="250" cy="250" r="30" fill="#bd0a19"/>
+          </g>
+        </svg>
+      </div>
+    </div>
 
-  <!-- Genjutsu Screen Overlay Flash (Triggered on Sharingan Click) -->
-  <div id="genjutsuOverlay" class="fixed inset-0 pointer-events-none z-40 opacity-0"
-       style="background: radial-gradient(circle at center, rgba(255,30,66,0.18) 0%, rgba(141,0,25,0.45) 60%, rgba(7,7,11,0.92) 100%);">
+    <div class="gate-flash"></div>
+    <div class="gate-caption">
+      <div class="gate-hint">CLICK TO ACTIVATE & ENTER</div>
+    </div>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
-
-  <!-- ======================================================================= -->
-  <!-- STICKY GLASSMORPHIC NAVIGATION BAR + BUILT-IN AMBIENT MUSIC CONTROLLER  -->
-  <!-- ======================================================================= -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-obsidian/80 border-b border-crimson/25 shadow-[0_4px_30px_rgba(217,4,41,0.12)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
-
-        <!-- Brand Emblem: Akatsuki Cloud SVG + Monogram -->
-        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-11 h-8 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-            <svg viewBox="0 0 120 72" class="w-full h-full drop-shadow-[0_0_8px_rgba(217,4,41,0.75)]" aria-hidden="true">
-              <path d="M26 56 C10 56 4 44 10 34 C14 26 24 26 29 29 C30 16 44 8 58 12 C66 14 71 19 73 24 C81 18 96 19 103 28 C113 38 108 56 91 56 L26 56 Z"
-                    fill="#d90429" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round" />
-              <path d="M35 45 C42 40 48 42 52 46 M66 36 C74 30 84 32 88 40"
-                    fill="none" stroke="#07070b" stroke-width="3" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <span class="font-cinzel font-bold text-sm sm:text-base tracking-widest text-white group-hover:text-crimson-bright transition-colors block">
-              MARKUS YUAN
-            </span>
-            <span class="font-rajdhani text-[10px] sm:text-xs tracking-[0.25em] text-crimson-bright uppercase block">
-              Akatsuki // Portfolio
-            </span>
-          </div>
-        </a>
-
-        <!-- Desktop Nav Links -->
-        <nav class="hidden lg:flex items-center gap-7 font-rajdhani font-semibold tracking-wider text-sm uppercase">
-          <a href="#home" class="text-gray-300 hover:text-crimson-bright transition-colors py-2">Home</a>
-          <a href="#dossier" class="text-gray-300 hover:text-crimson-bright transition-colors py-2">Shinobi Dossier</a>
-          <a href="#lab-tasks" class="text-gray-300 hover:text-crimson-bright transition-colors py-2">Lab Tasks</a>
-          <a href="#summon" class="text-gray-300 hover:text-crimson-bright transition-colors py-2">Summon</a>
-        </nav>
-
-        <!-- Compact Built-In Ambient Music Controller + Mobile Menu Button -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div id="musicWidget" class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-charcoal/90 border border-crimson/35 shadow-inner">
-            <button id="musicPlayBtn" type="button" aria-label="Toggle Ambient Shinobi Music"
-                    class="w-8 h-8 rounded-lg bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
-              <svg id="iconPlay" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </button>
-
-            <div id="eqVisualizer" class="hidden sm:flex items-end gap-[2px] h-4 w-5 px-0.5" title="Shamisen Ambient Synth">
-              <span class="eq-bar-1 w-1 bg-crimson-bright rounded-full h-1.5 transition-all"></span>
-              <span class="eq-bar-2 w-1 bg-crimson rounded-full h-2.5 transition-all"></span>
-              <span class="eq-bar-3 w-1 bg-crimson-bright rounded-full h-1.5 transition-all"></span>
-              <span class="eq-bar-4 w-1 bg-crimson rounded-full h-2 transition-all"></span>
-            </div>
-
-            <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.45"
-                   aria-label="Music Volume"
-                   class="crimson-slider hidden md:block w-16 lg:w-20" />
-
-            <button id="musicMuteBtn" type="button" aria-label="Mute or Unmute Music"
-                    class="w-7 h-7 rounded-lg text-gray-400 hover:text-white flex items-center justify-center transition-colors">
-              <svg id="iconVolOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.08m2.83-9.9a9 9 0 010 12.72"/>
-              </svg>
-              <svg id="iconVolOff" class="w-4 h-4 hidden text-crimson-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm12 4l-6 6m0-6l6 6"/>
-              </svg>
-            </button>
-          </div>
-
-          <button id="mobileMenuBtn" type="button" aria-label="Toggle Navigation Menu"
-                  class="lg:hidden p-2.5 rounded-xl bg-charcoal border border-crimson/30 text-gray-200 hover:text-crimson-bright transition-colors">
-            <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-            <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-      </div>
+  <nav class="nav">
+    <a class="brand" href="#home">YUAN<span>.</span></a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#labs">LAB TASKS</a>
+      <a href="#contact">CONTACT</a>
     </div>
+  </nav>
 
-    <!-- Mobile Dropdown Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden border-t border-crimson/20 bg-obsidian/95 backdrop-blur-xl">
-      <div class="px-4 py-4 space-y-2 font-rajdhani font-semibold uppercase tracking-wider text-sm">
-        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-crimson/15 hover:text-crimson-bright transition-colors">Home</a>
-        <a href="#dossier" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-crimson/15 hover:text-crimson-bright transition-colors">Shinobi Dossier</a>
-        <a href="#lab-tasks" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-crimson/15 hover:text-crimson-bright transition-colors">Lab Tasks</a>
-        <a href="#summon" class="mobile-nav-link block px-4 py-3 rounded-xl hover:bg-crimson/15 hover:text-crimson-bright transition-colors">Summon</a>
-        <div class="pt-2 px-4 flex items-center justify-between text-xs text-gray-400 border-t border-white/10">
-          <span>Ambient Volume</span>
-          <input id="musicVolumeMobile" type="range" min="0" max="1" step="0.05" value="0.45" class="crimson-slider w-32" />
-        </div>
+  <main>
+    <header class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">忍者 · Student Portfolio</div>
+        <h1>MARKUS YUAN<br><span>D. VINDUA</span></h1>
+        <p>Every shinobi has a path. This is mine. Welcome to my digital portfolio, where I document my journey, skills, and laboratory missions as an IT student.</p>
+        <div class="actions"><a class="btn" href="#labs">VIEW MY MISSIONS</a><a class="btn ghost" href="#about">GET TO KNOW ME</a></div>
       </div>
-    </div>
-  </header>
 
-  <main class="relative z-10">
+      <!-- INTERACTIVE SHARINGAN: 3-TOMOE (DEACTIVATED) -> MADARA ETERNAL MANGEKYO (ACTIVATED) -->
+      <div class="eye-wrap reveal">
+        <div class="orbit"></div>
+        <button class="madara-btn" id="madaraEye" type="button" aria-pressed="false" aria-label="Toggle Sharingan activation">
+          <svg viewBox="0 0 500 500" role="img">
+            <defs>
+              <radialGradient id="madaraRedGrad">
+                <stop offset="0%" stop-color="#df1624"/>
+                <stop offset="72%" stop-color="#b80d19"/>
+                <stop offset="100%" stop-color="#870610"/>
+              </radialGradient>
+            </defs>
 
-    <!-- ======================================================================= -->
-    <!-- HERO SECTION: INTERACTIVE SHARINGAN / MANGEKYOU CENTERPIECE             -->
-    <!-- ======================================================================= -->
-    <section id="home" class="min-h-[90vh] flex items-center py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Outer Black Iris Border -->
+            <circle cx="250" cy="250" r="236" fill="url(#madaraRedGrad)" stroke="#090709" stroke-width="20"/>
 
-        <!-- Hero Text Column -->
-        <div class="lg:col-span-7 text-center lg:text-left space-y-6 reveal">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-crimson/15 border border-crimson/40 text-crimson-bright font-rajdhani font-bold text-xs sm:text-sm tracking-[0.22em] uppercase">
-            <span class="w-2 h-2 rounded-full bg-crimson-bright animate-pulse"></span>
-            Akatsuki Shinobi Archive // S-Rank Portfolio
-          </div>
+            <!-- DEACTIVATED: Regular 3-Tomoe Sharingan -->
+            <g class="tomoe-layer">
+              <circle cx="250" cy="250" r="134" fill="none" stroke="#090709" stroke-width="7"/>
+              <g fill="#090709">
+                <g transform="translate(250,116)">
+                  <circle cx="0" cy="0" r="23"/>
+                  <path d="M 11 -18 C 36 -20, 45 5, 20 16 C 27 2, 20 -7, 7 -7 Z"/>
+                </g>
+                <g transform="rotate(120 250 250) translate(250,116)">
+                  <circle cx="0" cy="0" r="23"/>
+                  <path d="M 11 -18 C 36 -20, 45 5, 20 16 C 27 2, 20 -7, 7 -7 Z"/>
+                </g>
+                <g transform="rotate(240 250 250) translate(250,116)">
+                  <circle cx="0" cy="0" r="23"/>
+                  <path d="M 11 -18 C 36 -20, 45 5, 20 16 C 27 2, 20 -7, 7 -7 Z"/>
+                </g>
+              </g>
+              <circle cx="250" cy="250" r="40" fill="#090709"/>
+            </g>
 
-          <h1 class="font-cinzel font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-wide text-white">
-            Markus Yuan D. <br class="hidden sm:inline" />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-red-200 to-crimson-bright drop-shadow-[0_0_24px_rgba(217,4,41,0.45)]">
-              Vindua
-            </span>
-          </h1>
+            <!-- ACTIVATED: Madara Eternal Mangekyo Sharingan -->
+            <g class="madara-layer">
+              <g class="madara-spin">
+                <!-- Outer 3 Spokes Connecting to Rim -->
+                <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
+                <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round" transform="rotate(120 250 250)"/>
+                <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round" transform="rotate(240 250 250)"/>
 
-          <p class="font-rajdhani font-semibold text-lg sm:text-2xl tracking-wider text-gray-300 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-            <span>Web Developer</span>
-            <span class="text-crimson-bright">//</span>
-            <span>IT Student</span>
-            <span class="text-crimson-bright">//</span>
-            <span class="text-white">Akatsuki Coder</span>
-          </p>
-
-          <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Forging sleek web applications, solving algorithmic challenges, and compiling my academic laboratory tasks with the precision of the Sharingan. Welcome to my self-contained GitHub Page.
-          </p>
-
-          <!-- Glowing Hero CTA Buttons -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
-            <a href="#lab-tasks"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-crimson to-crimson-bright text-white font-rajdhani font-bold uppercase tracking-widest text-sm shadow-[0_0_25px_rgba(217,4,41,0.5)] hover:shadow-[0_0_38px_rgba(255,30,66,0.8)] hover:-translate-y-0.5 transition-all duration-300">
-              <span>Open Submission Bin</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-              </svg>
-            </a>
-            <a href="#summon"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-charcoal/80 border border-crimson/45 hover:border-crimson-bright text-gray-100 hover:text-white font-rajdhani font-bold uppercase tracking-widest text-sm hover:bg-crimson/15 hover:-translate-y-0.5 transition-all duration-300">
-              <span>Summoning Jutsu</span>
-            </a>
-          </div>
-
-          <!-- Quick Stats Row -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 max-w-md mx-auto lg:mx-0 border-t border-white/10">
-            <div>
-              <p id="heroSubmissionCount" class="font-cinzel font-bold text-2xl sm:text-3xl text-crimson-bright">04</p>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400">Submissions</p>
-            </div>
-            <div>
-              <p class="font-cinzel font-bold text-2xl sm:text-3xl text-white">S-Rank</p>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400">Clearance</p>
-            </div>
-            <div>
-              <p class="font-cinzel font-bold text-2xl sm:text-3xl text-white">100%</p>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400">Chakra Focus</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Hero Centerpiece: Interactive Sharingan SVG -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center reveal">
-          <div class="relative flex items-center justify-center">
-            <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-crimson/20 blur-3xl animate-pulse pointer-events-none"></div>
-            <div id="genjutsuRipple" class="absolute w-64 h-64 sm:w-72 sm:h-72 rounded-full border-2 border-crimson-bright opacity-0 pointer-events-none"></div>
-
-            <button id="sharinganBtn" type="button" aria-label="Activate Mangekyou Sharingan"
-                    class="sharingan-container relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full cursor-pointer focus:outline-none select-none group">
-              <svg viewBox="0 0 240 240" class="w-full h-full sharingan-glow">
-                <defs>
-                  <radialGradient id="sharinganIris" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ff2e51" />
-                    <stop offset="58%" stop-color="#d90429" />
-                    <stop offset="88%" stop-color="#7a0014" />
-                    <stop offset="100%" stop-color="#1a0004" />
-                  </radialGradient>
-                  <radialGradient id="mangekyouIris" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stop-color="#ff1e42" />
-                    <stop offset="65%" stop-color="#b80020" />
-                    <stop offset="92%" stop-color="#52000e" />
-                    <stop offset="100%" stop-color="#090002" />
-                  </radialGradient>
-                </defs>
-
-                <circle cx="120" cy="120" r="112" fill="#07070b" stroke="#2a0a10" stroke-width="4" />
-                <circle id="irisFill" cx="120" cy="120" r="102" fill="url(#sharinganIris)" stroke="#07070b" stroke-width="5" />
-                <ellipse cx="84" cy="78" rx="18" ry="11" transform="rotate(-32 84 78)" fill="rgba(255,255,255,0.18)" />
-
-                <g class="sharingan-wheel">
-                  <!-- STATE 1: 3-TOMOE SHARINGAN -->
-                  <g id="tomoePattern" class="transition-opacity duration-500">
-                    <circle cx="120" cy="120" r="56" fill="none" stroke="#0b0b10" stroke-width="3.2" opacity="0.88" />
-                    <circle cx="120" cy="120" r="20" fill="#07070b" />
-
-                    <g transform="translate(120, 64) rotate(12)">
-                      <circle cx="0" cy="0" r="11.5" fill="#07070b" />
-                      <path d="M -2,-11 C 12,-14 20,-3 15,8 C 12,1 6,-2 -2,-1 Z" fill="#07070b" />
-                    </g>
-                    <g transform="rotate(120 120 120) translate(120, 64) rotate(12)">
-                      <circle cx="0" cy="0" r="11.5" fill="#07070b" />
-                      <path d="M -2,-11 C 12,-14 20,-3 15,8 C 12,1 6,-2 -2,-1 Z" fill="#07070b" />
-                    </g>
-                    <g transform="rotate(240 120 120) translate(120, 64) rotate(12)">
-                      <circle cx="0" cy="0" r="11.5" fill="#07070b" />
-                      <path d="M -2,-11 C 12,-14 20,-3 15,8 C 12,1 6,-2 -2,-1 Z" fill="#07070b" />
-                    </g>
-                  </g>
-
-                  <!-- STATE 2: MANGEKYOU SHARINGAN -->
-                  <g id="mangekyouPattern" class="opacity-0 transition-opacity duration-500">
-                    <circle cx="120" cy="120" r="64" fill="none" stroke="#07070b" stroke-width="5" />
-                    <g>
-                      <path d="M120 120 C 102 88, 108 42, 134 26 C 148 54, 146 92, 128 120 Z" fill="#07070b" />
-                      <path d="M120 120 C 102 88, 108 42, 134 26 C 148 54, 146 92, 128 120 Z" fill="#07070b" transform="rotate(120 120 120)" />
-                      <path d="M120 120 C 102 88, 108 42, 134 26 C 148 54, 146 92, 128 120 Z" fill="#07070b" transform="rotate(240 120 120)" />
-                    </g>
-                    <circle cx="120" cy="120" r="26" fill="#07070b" />
-                    <circle cx="120" cy="120" r="9.5" fill="#ff1e42" />
-                  </g>
+                <!-- 3 Curved Swirls & Red Tomoe Rings -->
+                <g>
+                  <path d="M 250 100 C 345 100, 405 178, 378 268" fill="none" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
+                  <circle cx="250" cy="138" r="38" fill="#c4121f" stroke="#090709" stroke-width="20"/>
+                </g>
+                <g transform="rotate(120 250 250)">
+                  <path d="M 250 100 C 345 100, 405 178, 378 268" fill="none" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
+                  <circle cx="250" cy="138" r="38" fill="#c4121f" stroke="#090709" stroke-width="20"/>
+                </g>
+                <g transform="rotate(240 250 250)">
+                  <path d="M 250 100 C 345 100, 405 178, 378 268" fill="none" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
+                  <circle cx="250" cy="138" r="38" fill="#c4121f" stroke="#090709" stroke-width="20"/>
                 </g>
 
-                <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
-              </svg>
-            </button>
-          </div>
+                <!-- Center Black Pupil -->
+                <circle cx="250" cy="250" r="38" fill="#090709"/>
+              </g>
+            </g>
 
-          <div class="mt-6 text-center space-y-1.5">
-            <span id="sharinganStatus" class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-charcoal border border-crimson/40 font-rajdhani font-bold text-xs tracking-[0.2em] uppercase text-crimson-bright">
-              3-Tomoe Sharingan Active
-            </span>
-            <p class="text-xs text-gray-400 font-rajdhani tracking-wider uppercase">
-              Hover to accelerate • Click to awaken Mangekyou
-            </p>
-          </div>
-        </div>
+            <!-- Activated Glow Ring -->
+            <circle class="pulse-ring" cx="250" cy="250" r="236" fill="none" stroke="#ff2b4a" stroke-width="8"/>
+          </svg>
+        </button>
+        <div class="eye-status" id="eyeStatus">SHARINGAN · CLICK TO ACTIVATE</div>
+      </div>
+
+      <div class="scroll">SCROLL TO EXPLORE ↓</div>
+    </header>
+
+    <section id="about">
+      <div class="section-head reveal"><div class="eyebrow">01 / THE SHINOBI</div><h2>About <span class="akatsuki">Me</span></h2><p>A little introduction before we begin the mission.</p></div>
+      <div class="about-grid">
+        <article class="panel reveal"><h3>My Story</h3><p>I'm <b>Markus Yuan D. Vindua</b>, an IT student building my technical foundation one task at a time. I enjoy learning how systems work, solving algorithmic problems, and turning ideas into practical projects. This portfolio serves as my mission log.</p></article>
+        <article class="panel reveal"><h3>Shinobi Profile</h3><p><b class="akatsuki">Affiliation:</b> BS Information Technology<br><b class="akatsuki">Rank:</b> IT Student<br><b class="akatsuki">Specialty:</b> Programming, logic, and problem-solving<br><b class="akatsuki">Current Mission:</b> Improve every day</p>
+          <div class="stats"><div class="stat"><strong>01</strong><span>FOCUS</span></div><div class="stat"><strong>∞</strong><span>LEARNING</span></div><div class="stat"><strong>100%</strong><span>EFFORT</span></div></div>
+        </article>
       </div>
     </section>
 
-    <!-- ======================================================================= -->
-    <!-- 01 // SHINOBI DOSSIER (ABOUT & SHINOBI ID CARD)                         -->
-    <!-- ======================================================================= -->
-    <section id="dossier" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-crimson/15">
-      <div class="max-w-7xl mx-auto">
-
-        <div class="mb-12 reveal">
-          <div class="flex items-center gap-3 mb-2">
-            <span class="h-[2px] w-10 bg-crimson-bright"></span>
-            <span class="font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson-bright">01 // Shinobi Dossier</span>
-          </div>
-          <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white">About The Shinobi</h2>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-
-          <!-- Left Column: Shinobi ID Card -->
-          <div class="lg:col-span-5 reveal">
-            <div class="h-full rounded-2xl bg-charcoal/90 border border-crimson/35 p-6 sm:p-7 shadow-[0_10px_40px_rgba(0,0,0,0.6)] relative overflow-hidden group hover:border-crimson-bright transition-colors duration-300">
-              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-crimson-bright to-transparent"></div>
-
-              <div class="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
-                <div>
-                  <p class="font-rajdhani text-xs uppercase tracking-[0.22em] text-crimson-bright font-bold">Bingo Book // ID #009</p>
-                  <h3 class="font-cinzel font-bold text-xl text-white mt-0.5">Shinobi Credentials</h3>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/40 flex items-center justify-center">
-                  <svg viewBox="0 0 64 40" class="w-9 h-6">
-                    <rect x="4" y="6" width="56" height="28" rx="4" fill="#1b1b26" stroke="#9ca3af" stroke-width="2" />
-                    <path d="M26 26 C20 26 19 16 27 14 C35 12 40 20 35 25 C31 28 27 25 29 21" fill="none" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="12" y1="20" x2="52" y2="20" stroke="#ff1e42" stroke-width="2.6" stroke-linecap="round" />
-                  </svg>
-                </div>
-              </div>
-
-              <dl class="space-y-4 font-rajdhani text-sm sm:text-base">
-                <div class="flex justify-between items-center py-2 border-b border-white/5">
-                  <dt class="text-gray-400 uppercase tracking-wider text-xs">Full Name</dt>
-                  <dd class="font-bold text-white text-right">Markus Yuan D. Vindua</dd>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-white/5">
-                  <dt class="text-gray-400 uppercase tracking-wider text-xs">Affiliation</dt>
-                  <dd class="font-bold text-crimson-bright text-right">Akatsuki</dd>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-white/5">
-                  <dt class="text-gray-400 uppercase tracking-wider text-xs">Shinobi Rank</dt>
-                  <dd class="font-bold text-white text-right">S-Rank IT Student</dd>
-                </div>
-                <div class="flex justify-between items-center py-2 border-b border-white/5">
-                  <dt class="text-gray-400 uppercase tracking-wider text-xs">Primary Element</dt>
-                  <dd class="font-bold text-gray-200 text-right">Fire Style: Full-Stack IT Student</dd>
-                </div>
-                <div class="flex justify-between items-center py-2">
-                  <dt class="text-gray-400 uppercase tracking-wider text-xs">Mission Status</dt>
-                  <dd class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold text-xs uppercase tracking-wider">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    Active &amp; Available
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <!-- Right Column: Editable Bio Scroll -->
-          <div class="lg:col-span-7 reveal">
-            <div class="h-full rounded-2xl bg-charcoal/90 border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <h3 class="font-cinzel font-bold text-xl sm:text-2xl text-white">Personal Scroll</h3>
-                  <button id="editBioBtn" type="button"
-                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-crimson/15 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/35 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
-                    <span id="editBioBtnText">Edit Bio</span>
-                  </button>
-                </div>
-
-                <div id="bioDisplay" class="space-y-4 text-gray-300 leading-relaxed text-sm sm:text-base"></div>
-
-                <div id="bioEditorWrap" class="hidden space-y-3">
-                  <textarea id="bioTextarea" rows="5"
-                            class="w-full rounded-xl bg-obsidian border border-crimson/50 focus:border-crimson-bright p-4 text-sm text-gray-100 focus:outline-none leading-relaxed"></textarea>
-                  <div class="flex items-center justify-end gap-2">
-                    <button id="cancelBioBtn" type="button" class="px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-rajdhani uppercase tracking-wider text-gray-300">Cancel</button>
-                    <button id="saveBioBtn" type="button" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimson-bright text-xs font-rajdhani font-bold uppercase tracking-wider text-white">Save Bio</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-white/10 flex items-start gap-4">
-                <div class="w-10 h-10 shrink-0 rounded-xl bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson-bright font-cinzel font-bold text-lg">
-                  暁
-                </div>
-                <div>
-                  <p class="italic text-gray-300 text-sm">
-                    "True Change cannot be made if it is bound by laws and limitations, predictions and imagination."
-                  </p>
-                  <p class="font-rajdhani text-xs uppercase tracking-widest text-crimson-bright mt-1.5 font-semibold">
-                    — Itachi Uchiha
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
+    <section id="labs">
+      <div class="section-head reveal"><div class="eyebrow">02 / MISSION ARCHIVE</div><h2>Laboratory <span class="akatsuki">Tasks</span></h2><p>A collection of my academic missions and coding exercises.</p></div>
+      <div class="labs" id="labGrid">
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 001</span><h3>Laboratory Task 01</h3><p>Write a short description of your first laboratory activity here.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 002</span><h3>Laboratory Task 02</h3><p>Add the topic, objective, or a short summary of this activity.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 003</span><h3>Laboratory Task 03</h3><p>Replace this placeholder with details about your next task.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 004</span><h3>Laboratory Task 04</h3><p>Include a brief explanation and link to your submitted work.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 005</span><h3>Laboratory Task 05</h3><p>Use this card for another coding exercise or laboratory output.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <article class="panel lab-card reveal"><span class="lab-number">MISSION 006</span><h3>Bonus Mission</h3><p>Showcase an extra project, achievement, or personal experiment.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
       </div>
     </section>
 
-    <!-- ======================================================================= -->
-    <!-- 02 // LAB TASKS SUBMISSION BIN (PORTFOLIO ARCHIVE)                      -->
-    <!-- ======================================================================= -->
-    <section id="lab-tasks" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-crimson/15 bg-gradient-to-b from-transparent via-crimson/[0.03] to-transparent">
-      <div class="max-w-7xl mx-auto">
-
-        <!-- Section Header -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
-          <div>
-            <div class="flex items-center gap-3 mb-2">
-              <span class="h-[2px] w-10 bg-crimson-bright"></span>
-              <span class="font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson-bright">02 // Academic Archive</span>
-            </div>
-            <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white">Lab Tasks Submission Bin</h2>
-            <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
-              Compiled laboratory activities, documentation files, and coding outputs organized by academic term. Click any submission below to open its PDF, document, or repository.
-            </p>
-          </div>
-
-          <!-- Term Filter Tabs -->
-          <div id="termFilterTabs" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-term="all" class="term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-crimson text-white border-crimson-bright shadow-[0_0_15px_rgba(217,4,41,0.45)]">
-              All Tasks
-            </button>
-            <button type="button" data-term="prelims" class="term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-charcoal/80 text-gray-300 border-white/15 hover:border-crimson/55 hover:text-white">
-              Prelims
-            </button>
-            <button type="button" data-term="midterm" class="term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-charcoal/80 text-gray-300 border-white/15 hover:border-crimson/55 hover:text-white">
-              Midterm
-            </button>
-            <button type="button" data-term="finals" class="term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-charcoal/80 text-gray-300 border-white/15 hover:border-crimson/55 hover:text-white">
-              Finals
-            </button>
-          </div>
-        </div>
-
-        <!-- =============================================================== -->
-        <!-- SUBMISSION BIN CARDS GRID                                       -->
-        <!-- HOW TO ADD A NEW LAB TASK:                                      -->
-        <!-- 1. Copy one <article class="lab-bin-card ..."> block below.     -->
-        <!-- 2. Set data-term="prelims", "midterm", or "finals".             -->
-        <!-- 3. Update the href="..." to point to your PDF/HTML/Repo file    -->
-        <!--    (e.g., href="midterm/Midterm Lab Task.pdf").                 -->
-        <!-- =============================================================== -->
-        <div id="submissionBinGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-
-          <!-- SUBMISSION CARD 1 (PRELIMS) -->
-          <article data-term="prelims" class="lab-bin-card relative overflow-hidden rounded-2xl bg-charcoal/95 border border-white/10 hover:border-crimson-bright/85 hover:-translate-y-1.5 hover:shadow-[0_14px_38px_rgba(217,4,41,0.24)] transition-all duration-300 p-6 flex flex-col justify-between group">
-            <!-- Rotating Sharingan Watermark -->
-            <svg viewBox="0 0 120 120" class="card-sharingan-watermark absolute -bottom-10 -right-10 w-44 h-44 pointer-events-none" aria-hidden="true">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#d90429" stroke-width="3" />
-              <circle cx="60" cy="60" r="30" fill="none" stroke="#d90429" stroke-width="2" />
-              <circle cx="60" cy="60" r="10" fill="#d90429" />
-              <circle cx="60" cy="30" r="6" fill="#d90429" />
-              <circle cx="86" cy="75" r="6" fill="#d90429" />
-              <circle cx="34" cy="75" r="6" fill="#d90429" />
-            </svg>
-
-            <div class="relative z-10">
-              <!-- Top Metadata Row -->
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-crimson/40 font-rajdhani font-bold text-xs tracking-[0.18em] uppercase text-white">
-                    LAB TASK 01
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg bg-crimson/15 border border-crimson/45 font-rajdhani font-bold text-xs tracking-wider uppercase text-crimson-bright">
-                    Prelims
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 font-rajdhani font-bold text-[11px] uppercase tracking-wider">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  Submitted
-                </span>
-              </div>
-
-              <!-- Title & File Info -->
-              <h3 class="font-cinzel font-bold text-lg sm:text-xl text-white group-hover:text-crimson-bright transition-colors mb-1">
-                Prelim Laboratory Activity 1
-              </h3>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400 mb-3">
-                PDF Document • Prelims Term
-              </p>
-
-              <!-- Description -->
-              <p class="text-sm text-gray-300 leading-relaxed mb-5">
-                Replace this text with a short summary of your Prelim Lab Task 1 objectives, screenshots, or key deliverables included in the file.
-              </p>
-
-              <!-- File Slot Indicator -->
-              <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian/80 border border-white/10 mb-5">
-                <div class="w-9 h-9 rounded-lg bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson-bright shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-rajdhani font-bold uppercase tracking-wider text-gray-200 truncate">prelims/Prelim-Lab-Task-1.pdf</p>
-                  <p class="text-[11px] text-gray-500">Attached Submission File</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="prelims/Prelim-Lab-Task-1.pdf" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/40 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>Open Submission</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian/90 hover:bg-white/10 text-gray-300 hover:text-white border border-white/15 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>View Source</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- SUBMISSION CARD 2 (MIDTERM) -->
-          <article data-term="midterm" class="lab-bin-card relative overflow-hidden rounded-2xl bg-charcoal/95 border border-white/10 hover:border-crimson-bright/85 hover:-translate-y-1.5 hover:shadow-[0_14px_38px_rgba(217,4,41,0.24)] transition-all duration-300 p-6 flex flex-col justify-between group">
-            <svg viewBox="0 0 120 120" class="card-sharingan-watermark absolute -bottom-10 -right-10 w-44 h-44 pointer-events-none" aria-hidden="true">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#d90429" stroke-width="3" />
-              <circle cx="60" cy="60" r="30" fill="none" stroke="#d90429" stroke-width="2" />
-              <circle cx="60" cy="60" r="10" fill="#d90429" />
-              <circle cx="60" cy="30" r="6" fill="#d90429" />
-              <circle cx="86" cy="75" r="6" fill="#d90429" />
-              <circle cx="34" cy="75" r="6" fill="#d90429" />
-            </svg>
-
-            <div class="relative z-10">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-crimson/40 font-rajdhani font-bold text-xs tracking-[0.18em] uppercase text-white">
-                    LAB TASK 02
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/45 font-rajdhani font-bold text-xs tracking-wider uppercase text-amber-400">
-                    Midterm
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 font-rajdhani font-bold text-[11px] uppercase tracking-wider">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  Submitted
-                </span>
-              </div>
-
-              <h3 class="font-cinzel font-bold text-lg sm:text-xl text-white group-hover:text-crimson-bright transition-colors mb-1">
-                Midterm Laboratory Task 1
-              </h3>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400 mb-3">
-                PDF Document • Midterm Term
-              </p>
-
-              <p class="text-sm text-gray-300 leading-relaxed mb-5">
-                Replace this text with a summary of your Midterm Laboratory Task, detailing the tasks completed, code written, or output documented.
-              </p>
-
-              <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian/80 border border-white/10 mb-5">
-                <div class="w-9 h-9 rounded-lg bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson-bright shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-rajdhani font-bold uppercase tracking-wider text-gray-200 truncate">midterm/Midterm Lab Task.pdf</p>
-                  <p class="text-[11px] text-gray-500">Attached Submission File</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="midterm/Midterm Lab Task.pdf" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/40 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>Open Submission</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian/90 hover:bg-white/10 text-gray-300 hover:text-white border border-white/15 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>View Source</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- SUBMISSION CARD 3 (MIDTERM) -->
-          <article data-term="midterm" class="lab-bin-card relative overflow-hidden rounded-2xl bg-charcoal/95 border border-white/10 hover:border-crimson-bright/85 hover:-translate-y-1.5 hover:shadow-[0_14px_38px_rgba(217,4,41,0.24)] transition-all duration-300 p-6 flex flex-col justify-between group">
-            <svg viewBox="0 0 120 120" class="card-sharingan-watermark absolute -bottom-10 -right-10 w-44 h-44 pointer-events-none" aria-hidden="true">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#d90429" stroke-width="3" />
-              <circle cx="60" cy="60" r="30" fill="none" stroke="#d90429" stroke-width="2" />
-              <circle cx="60" cy="60" r="10" fill="#d90429" />
-              <circle cx="60" cy="30" r="6" fill="#d90429" />
-              <circle cx="86" cy="75" r="6" fill="#d90429" />
-              <circle cx="34" cy="75" r="6" fill="#d90429" />
-            </svg>
-
-            <div class="relative z-10">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-crimson/40 font-rajdhani font-bold text-xs tracking-[0.18em] uppercase text-white">
-                    LAB TASK 03
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/45 font-rajdhani font-bold text-xs tracking-wider uppercase text-amber-400">
-                    Midterm
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 font-rajdhani font-bold text-[11px] uppercase tracking-wider">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  Submitted
-                </span>
-              </div>
-
-              <h3 class="font-cinzel font-bold text-lg sm:text-xl text-white group-hover:text-crimson-bright transition-colors mb-1">
-                Midterm Laboratory Task 2
-              </h3>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400 mb-3">
-                PDF / Web Output • Midterm Term
-              </p>
-
-              <p class="text-sm text-gray-300 leading-relaxed mb-5">
-                Replace this text with details about your second Midterm Lab Task, including tools used and final submission deliverables.
-              </p>
-
-              <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian/80 border border-white/10 mb-5">
-                <div class="w-9 h-9 rounded-lg bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson-bright shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-rajdhani font-bold uppercase tracking-wider text-gray-200 truncate">midterm/Midterm-Lab-Task-2.pdf</p>
-                  <p class="text-[11px] text-gray-500">Attached Submission File</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="midterm/Midterm-Lab-Task-2.pdf" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/40 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>Open Submission</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian/90 hover:bg-white/10 text-gray-300 hover:text-white border border-white/15 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>View Source</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- SUBMISSION CARD 4 (FINALS) -->
-          <article data-term="finals" class="lab-bin-card relative overflow-hidden rounded-2xl bg-charcoal/95 border border-white/10 hover:border-crimson-bright/85 hover:-translate-y-1.5 hover:shadow-[0_14px_38px_rgba(217,4,41,0.24)] transition-all duration-300 p-6 flex flex-col justify-between group">
-            <svg viewBox="0 0 120 120" class="card-sharingan-watermark absolute -bottom-10 -right-10 w-44 h-44 pointer-events-none" aria-hidden="true">
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#d90429" stroke-width="3" />
-              <circle cx="60" cy="60" r="30" fill="none" stroke="#d90429" stroke-width="2" />
-              <circle cx="60" cy="60" r="10" fill="#d90429" />
-              <circle cx="60" cy="30" r="6" fill="#d90429" />
-              <circle cx="86" cy="75" r="6" fill="#d90429" />
-              <circle cx="34" cy="75" r="6" fill="#d90429" />
-            </svg>
-
-            <div class="relative z-10">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-crimson/40 font-rajdhani font-bold text-xs tracking-[0.18em] uppercase text-white">
-                    LAB TASK 04
-                  </span>
-                  <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/45 font-rajdhani font-bold text-xs tracking-wider uppercase text-sky-300">
-                    Finals
-                  </span>
-                </div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 font-rajdhani font-bold text-[11px] uppercase tracking-wider">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  Submitted
-                </span>
-              </div>
-
-              <h3 class="font-cinzel font-bold text-lg sm:text-xl text-white group-hover:text-crimson-bright transition-colors mb-1">
-                Finals Laboratory Activity 1
-              </h3>
-              <p class="font-rajdhani text-xs uppercase tracking-widest text-gray-400 mb-3">
-                PDF / Final Project • Finals Term
-              </p>
-
-              <p class="text-sm text-gray-300 leading-relaxed mb-5">
-                Replace this text with your Finals laboratory activity or capstone output description and link your final PDF or live project below.
-              </p>
-
-              <div class="flex items-center gap-3 p-3 rounded-xl bg-obsidian/80 border border-white/10 mb-5">
-                <div class="w-9 h-9 rounded-lg bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson-bright shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                  </svg>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-xs font-rajdhani font-bold uppercase tracking-wider text-gray-200 truncate">finals/Finals-Lab-Task-1.pdf</p>
-                  <p class="text-[11px] text-gray-500">Attached Submission File</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative z-10 pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
-              <a href="finals/Finals-Lab-Task-1.pdf" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white border border-crimson/40 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>Open Submission</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </a>
-              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-obsidian/90 hover:bg-white/10 text-gray-300 hover:text-white border border-white/15 font-rajdhani font-bold text-xs uppercase tracking-wider transition-all">
-                <span>View Source</span>
-              </a>
-            </div>
-          </article>
-
-        </div>
-
-        <!-- Empty State (Shown if a term has no cards yet) -->
-        <div id="emptyBinState" class="hidden text-center py-14 px-6 rounded-2xl bg-charcoal/70 border border-dashed border-crimson/35 mt-6">
-          <p class="font-cinzel text-lg text-white mb-1">No Lab Tasks in This Term Yet</p>
-          <p class="text-sm text-gray-400">Add a card with this term inside <code class="text-crimson-bright">index.html</code> to display it here.</p>
-        </div>
-
+    <section id="contact">
+      <div class="section-head reveal"><div class="eyebrow">03 / SEND A MESSAGE</div><h2>Contact <span class="akatsuki">Me</span></h2><p>Have a project, question, or collaboration in mind?</p></div>
+      <div class="contact-grid">
+        <article class="panel reveal"><h3>Let's Connect</h3><p>Feel free to reach out for study collaborations, coding projects, or feedback on my work.</p></article>
+        <div class="contact-list reveal"><div class="contact-item"><b>EMAIL</b> your.email@example.com</div><div class="contact-item"><b>GITHUB</b> github.com/yourusername</div><div class="contact-item"><b>LOCATION</b> Philippines</div></div>
       </div>
     </section>
-
-    <!-- ======================================================================= -->
-    <!-- 03 // SUMMONING JUTSU (CONTACT & SOCIAL LINKS)                          -->
-    <!-- ======================================================================= -->
-    <section id="summon" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-crimson/15">
-      <div class="max-w-7xl mx-auto">
-
-        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-          <div class="inline-flex items-center gap-3 mb-2">
-            <span class="h-[2px] w-8 bg-crimson-bright"></span>
-            <span class="font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson-bright">03 // Kuchiyose no Jutsu</span>
-            <span class="h-[2px] w-8 bg-crimson-bright"></span>
-          </div>
-          <h2 class="font-cinzel font-bold text-3xl sm:text-4xl text-white">Summoning Jutsu</h2>
-          <p class="text-gray-400 text-sm sm:text-base mt-3">
-            Want to collaborate on a project, review a lab submission, or connect? Place your seal on any channel below.
-          </p>
-        </div>
-
-        <!-- Contact Cards Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
-
-          <!-- GitHub Card -->
-          <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer"
-             class="group p-6 rounded-2xl bg-charcoal/90 border border-white/10 hover:border-crimson-bright hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(217,4,41,0.22)] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-obsidian border border-crimson/35 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson transition-colors mb-4">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                </svg>
-              </div>
-              <h3 class="font-cinzel font-bold text-lg text-white">GitHub</h3>
-              <p class="text-xs text-gray-400 mt-1 break-all">@your-github-username</p>
-            </div>
-            <span class="mt-5 inline-flex items-center gap-1.5 font-rajdhani font-bold text-xs uppercase tracking-widest text-crimson-bright">
-              Inspect Repos →
-            </span>
-          </a>
-
-          <!-- Email Card -->
-          <div class="group p-6 rounded-2xl bg-charcoal/90 border border-white/10 hover:border-crimson-bright hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(217,4,41,0.22)] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-obsidian border border-crimson/35 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson transition-colors mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <h3 class="font-cinzel font-bold text-lg text-white">Email Messenger</h3>
-              <p id="contactEmailText" class="text-xs text-gray-400 mt-1 break-all">markus.vindua@example.com</p>
-            </div>
-            <div class="mt-5 flex items-center gap-2">
-              <button id="copyEmailBtn" type="button"
-                      class="px-3 py-1.5 rounded-lg bg-crimson/20 hover:bg-crimson text-crimson-bright hover:text-white font-rajdhani font-bold text-xs uppercase tracking-wider transition-colors">
-                Copy Email
-              </button>
-              <a href="mailto:markus.vindua@example.com"
-                 class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white font-rajdhani font-bold text-xs uppercase tracking-wider transition-colors">
-                Mail →
-              </a>
-            </div>
-          </div>
-
-          <!-- LinkedIn Card -->
-          <a href="https://linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer"
-             class="group p-6 rounded-2xl bg-charcoal/90 border border-white/10 hover:border-crimson-bright hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(217,4,41,0.22)] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-obsidian border border-crimson/35 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson transition-colors mb-4">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                </svg>
-              </div>
-              <h3 class="font-cinzel font-bold text-lg text-white">LinkedIn</h3>
-              <p class="text-xs text-gray-400 mt-1 break-all">in/markus-yuan-vindua</p>
-            </div>
-            <span class="mt-5 inline-flex items-center gap-1.5 font-rajdhani font-bold text-xs uppercase tracking-widest text-crimson-bright">
-              Connect →
-            </span>
-          </a>
-
-          <!-- Portfolio Repo Card -->
-          <a href="https://github.com/your-github-username/your-portfolio-repo" target="_blank" rel="noopener noreferrer"
-             class="group p-6 rounded-2xl bg-charcoal/90 border border-white/10 hover:border-crimson-bright hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(217,4,41,0.22)] transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-xl bg-obsidian border border-crimson/35 flex items-center justify-center text-white group-hover:bg-crimson group-hover:border-crimson transition-colors mb-4">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <h3 class="font-cinzel font-bold text-lg text-white">Portfolio Repo</h3>
-              <p class="text-xs text-gray-400 mt-1">GitHub Pages Source Scroll</p>
-            </div>
-            <span class="mt-5 inline-flex items-center gap-1.5 font-rajdhani font-bold text-xs uppercase tracking-widest text-crimson-bright">
-              View Source →
-            </span>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
   </main>
+  <footer><span>© <span id="year"></span> MARKUS YUAN D. VINDUA</span><span>BUILT WITH <span class="akatsuki">WILL OF FIRE</span> 🔥</span></footer>
 
-  <!-- ======================================================================= -->
-  <!-- FOOTER                                                                  -->
-  <!-- ======================================================================= -->
-  <footer class="relative z-10 border-t border-crimson/20 bg-obsidian/95 py-10 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <svg viewBox="0 0 120 72" class="w-9 h-6" aria-hidden="true">
-          <path d="M26 56 C10 56 4 44 10 34 C14 26 24 26 29 29 C30 16 44 8 58 12 C66 14 71 19 73 24 C81 18 96 19 103 28 C113 38 108 56 91 56 L26 56 Z"
-                fill="#d90429" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round" />
-        </svg>
-        <p class="text-xs sm:text-sm text-gray-400 font-rajdhani tracking-wider">
-          &copy; <span id="footerYear">2026</span> <span class="text-white font-semibold">Markus Yuan D. Vindua</span>. Crafted under the Akatsuki Moon.
-        </p>
-      </div>
-
-      <a href="#home"
-         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal border border-crimson/35 hover:border-crimson-bright text-xs font-rajdhani font-bold uppercase tracking-widest text-gray-300 hover:text-white transition-all">
-        Back to Top ↑
-      </a>
-    </div>
-  </footer>
-
-  <!-- ======================================================================= -->
-  <!-- JAVASCRIPT ENGINE: SUBMISSION BIN FILTER, SHARINGAN, CANVAS, AUDIO      -->
-  <!-- ======================================================================= -->
   <script>
-    const DEFAULT_BIO_TEXT =
-      "Hello! I'm Markus Yuan D. Vindua, a passionate Information Technology student and aspiring web developer dedicated to crafting atmospheric, fast, and user-centric digital experiences.\n\n" +
-      "This portfolio serves as my personal archive and submission bin for academic laboratory tasks, projects, and GitHub Pages deployments. Replace this bio anytime using the Edit button above or directly inside index.html.";
-
-    // Optional local MP3 path (leave empty '' for built-in Web Audio Shamisen synth)
-    const CUSTOM_AUDIO_URL = '';
-    const STORAGE_KEY_BIO = 'markus_akatsuki_bio_v1';
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    // Intro Dual Itachi Sharingan Activation Animation & Exit
+    const mangekyoGate = document.getElementById('mangekyoGate');
+    let gateDismissed = false;
+    function dismissMangekyo(){
+      if(gateDismissed) return;
+      gateDismissed = true;
+      mangekyoGate.classList.add('activating');
+      window.setTimeout(() => {
+        mangekyoGate.classList.add('leave');
+        window.setTimeout(() => mangekyoGate.remove(), 800);
+      }, 720);
     }
-
-    function showToast(message, type = 'crimson') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const borderColor = type === 'success' ? 'border-emerald-500/60' : 'border-crimson-bright/70';
-      const dotColor = type === 'success' ? 'bg-emerald-400' : 'bg-crimson-bright';
-
-      toast.className = pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-charcoal/95 border ${borderColor} shadow-[0_8px_28px_rgba(0,0,0,0.75)] text-xs sm:text-sm text-gray-100 font-rajdhani font-semibold tracking-wide transform translate-y-4 opacity-0 transition-all duration-300;
-      toast.innerHTML = <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span>${escapeHtml(message)}</span>;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => toast.remove(), 320);
-      }, 3200);
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      try {
-        const tempArea = document.createElement('textarea');
-        tempArea.value = text;
-        tempArea.setAttribute('readonly', '');
-        tempArea.style.position = 'fixed';
-        tempArea.style.top = '-9999px';
-        tempArea.style.left = '-9999px';
-        document.body.appendChild(tempArea);
-        tempArea.select();
-        tempArea.setSelectionRange(0, tempArea.value.length);
-        const copied = document.execCommand('copy');
-        document.body.removeChild(tempArea);
-        if (copied) {
-          showToast(successMsg || 'Copied to clipboard!', 'success');
-        } else {
-          showToast('Select and press Ctrl+C / Cmd+C to copy.', 'crimson');
-        }
-      } catch (err) {
-        showToast('Unable to auto-copy; please copy manually.', 'crimson');
+    mangekyoGate.addEventListener('click', dismissMangekyo);
+    document.addEventListener('keydown', event => {
+      if((event.key === 'Enter' || event.key === ' ') && !gateDismissed){
+        event.preventDefault();
+        dismissMangekyo();
       }
-    }
-
-    /* -------------------------------------------------------------------------
-     * 1. INTERACTIVE SHARINGAN <-> MANGEKYOU TRANSFORMATION
-     * ------------------------------------------------------------------------- */
-    let isMangekyou = false;
-
-    function initSharinganInteraction() {
-      const btn = document.getElementById('sharinganBtn');
-      const tomoe = document.getElementById('tomoePattern');
-      const mangekyou = document.getElementById('mangekyouPattern');
-      const iris = document.getElementById('irisFill');
-      const ripple = document.getElementById('genjutsuRipple');
-      const overlay = document.getElementById('genjutsuOverlay');
-      const status = document.getElementById('sharinganStatus');
-
-      btn.addEventListener('click', () => {
-        isMangekyou = !isMangekyou;
-
-        if (isMangekyou) {
-          tomoe.classList.add('opacity-0');
-          mangekyou.classList.remove('opacity-0');
-          iris.setAttribute('fill', 'url(#mangekyouIris)');
-          status.textContent = 'Mangekyou Sharingan Awakened';
-          showToast('Mangekyou Sharingan Awakened — Genjutsu Active!', 'crimson');
-        } else {
-          mangekyou.classList.add('opacity-0');
-          tomoe.classList.remove('opacity-0');
-          iris.setAttribute('fill', 'url(#sharinganIris)');
-          status.textContent = '3-Tomoe Sharingan Active';
-          showToast('Returned to 3-Tomoe Sharingan', 'crimson');
-        }
-
-        ripple.classList.remove('genjutsu-ripple-active');
-        overlay.classList.remove('screen-genjutsu-pulse');
-        void ripple.offsetWidth;
-        ripple.classList.add('genjutsu-ripple-active');
-        overlay.classList.add('screen-genjutsu-pulse');
-
-        playSharinganChime(isMangekyou);
-      });
-    }
-
-    /* -------------------------------------------------------------------------
-     * 2. BACKGROUND CANVAS: AKATSUKI CLOUDS + GLOWING CHAKRA EMBERS
-     * ------------------------------------------------------------------------- */
-    function initChakraCanvas() {
-      const canvas = document.getElementById('chakraCanvas');
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let embers = [];
-      let clouds = [];
-
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        seedParticles();
-      }
-
-      function seedParticles() {
-        const emberCount = Math.min(55, Math.floor(width / 26));
-        embers = Array.from({ length: emberCount }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.2 + 0.8,
-          vy: -(Math.random() * 0.45 + 0.15),
-          vx: (Math.random() - 0.5) * 0.25,
-          alpha: Math.random() * 0.6 + 0.18,
-          pulse: Math.random() * Math.PI * 2
-        }));
-
-        const cloudCount = Math.max(4, Math.min(8, Math.floor(width / 220)));
-        clouds = Array.from({ length: cloudCount }, (_, idx) => ({
-          x: (width / cloudCount) * idx + Math.random() * 120,
-          y: Math.random() * height,
-          scale: Math.random() * 0.55 + 0.55,
-          speed: Math.random() * 0.22 + 0.08,
-          driftPhase: Math.random() * Math.PI * 2,
-          opacity: Math.random() * 0.075 + 0.045
-        }));
-      }
-
-      function drawAkatsukiCloud(x, y, scale, opacity) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.globalAlpha = opacity;
-
-        ctx.beginPath();
-        ctx.moveTo(26, 56);
-        ctx.bezierCurveTo(10, 56, 4, 44, 10, 34);
-        ctx.bezierCurveTo(14, 26, 24, 26, 29, 29);
-        ctx.bezierCurveTo(30, 16, 44, 8, 58, 12);
-        ctx.bezierCurveTo(66, 14, 71, 19, 73, 24);
-        ctx.bezierCurveTo(81, 18, 96, 19, 103, 28);
-        ctx.bezierCurveTo(113, 38, 108, 56, 91, 56);
-        ctx.closePath();
-
-        ctx.fillStyle = '#d90429';
-        ctx.fill();
-        ctx.lineWidth = 2.4;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.stroke();
-
-        ctx.restore();
-      }
-
-      function animateCanvas() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (const c of clouds) {
-          c.x += c.speed;
-          c.driftPhase += 0.008;
-          const bobY = c.y + Math.sin(c.driftPhase) * 10;
-          if (c.x > width + 140) {
-            c.x = -140;
-            c.y = Math.random() * height;
-          }
-          drawAkatsukiCloud(c.x, bobY, c.scale, c.opacity);
-        }
-
-        for (const e of embers) {
-          e.y += e.vy;
-          e.x += e.vx + Math.sin(e.pulse) * 0.15;
-          e.pulse += 0.03;
-
-          if (e.y < -10) {
-            e.y = height + 10;
-            e.x = Math.random() * width;
-          }
-          if (e.x < -10) e.x = width + 10;
-          if (e.x > width + 10) e.x = -10;
-
-          const currentAlpha = Math.max(0.08, e.alpha + Math.sin(e.pulse) * 0.2);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fillStyle = rgba(255, 30, 66, ${currentAlpha});
-          ctx.shadowColor = '#ff1e42';
-          ctx.shadowBlur = 10;
-          ctx.fill();
-          ctx.restore();
-        }
-
-        requestAnimationFrame(animateCanvas);
-      }
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      animateCanvas();
-    }
-
-    /* -------------------------------------------------------------------------
-     * 3. AMBIENT MUSIC CONTROLLER (WEB AUDIO SHAMISEN SYNTH + MP3 SUPPORT)
-     * ------------------------------------------------------------------------- */
-    const musicEngine = {
-      isPlaying: false,
-      isMuted: false,
-      volume: 0.45,
-      audioCtx: null,
-      masterGain: null,
-      droneOsc: null,
-      droneGain: null,
-      loopTimer: null,
-      customAudioEl: null,
-      stepIndex: 0,
-      melodyPattern: [
-        293.66, 311.13, 392.00, null, 440.00, 392.00, 311.13, 293.66,
-        261.63, null, 293.66, 440.00, 523.25, 440.00, 392.00, null
-      ]
-    };
-
-    function ensureAudioContext() {
-      if (!musicEngine.audioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return null;
-        musicEngine.audioCtx = new AudioCtx();
-        musicEngine.masterGain = musicEngine.audioCtx.createGain();
-        musicEngine.masterGain.gain.value = musicEngine.isMuted ? 0 : musicEngine.volume;
-        musicEngine.masterGain.connect(musicEngine.audioCtx.destination);
-      }
-      if (musicEngine.audioCtx.state === 'suspended') {
-        musicEngine.audioCtx.resume();
-      }
-      return musicEngine.audioCtx;
-    }
-
-    function playShamisenNote(freq) {
-      const ctx = musicEngine.audioCtx;
-      if (!ctx || !musicEngine.masterGain || !freq) return;
-      const now = ctx.currentTime;
-
-      const osc = ctx.createOscillator();
-      const oscHarm = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const env = ctx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-
-      oscHarm.type = 'sawtooth';
-      oscHarm.frequency.setValueAtTime(freq * 2, now);
-
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2200, now);
-      filter.frequency.exponentialRampToValueAtTime(320, now + 1.1);
-
-      env.gain.setValueAtTime(0.001, now);
-      env.gain.linearRampToValueAtTime(0.22, now + 0.018);
-      env.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
-
-      const harmGain = ctx.createGain();
-      harmGain.gain.value = 0.06;
-
-      osc.connect(filter);
-      oscHarm.connect(harmGain);
-      harmGain.connect(filter);
-      filter.connect(env);
-      env.connect(musicEngine.masterGain);
-
-      osc.start(now);
-      oscHarm.start(now);
-      osc.stop(now + 1.45);
-      oscHarm.stop(now + 1.45);
-    }
-
-    function playSharinganChime(awakened) {
-      try {
-        const ctx = ensureAudioContext();
-        if (!ctx || musicEngine.isMuted) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(awakened ? 220 : 440, now);
-        osc.frequency.exponentialRampToValueAtTime(awakened ? 660 : 293.66, now + 0.28);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.12, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.48);
-      } catch (e) {}
-    }
-
-    function startAmbientMusic() {
-      if (CUSTOM_AUDIO_URL && CUSTOM_AUDIO_URL.trim() !== '') {
-        if (!musicEngine.customAudioEl) {
-          musicEngine.customAudioEl = new Audio(CUSTOM_AUDIO_URL);
-          musicEngine.customAudioEl.loop = true;
-        }
-        musicEngine.customAudioEl.volume = musicEngine.isMuted ? 0 : musicEngine.volume;
-        musicEngine.customAudioEl.play().catch(() => {
-          showToast('Could not load custom MP3; check CUSTOM_AUDIO_URL path.', 'crimson');
-        });
-        musicEngine.isPlaying = true;
-        updateMusicUI();
-        return;
-      }
-
-      const ctx = ensureAudioContext();
-      if (!ctx) {
-        showToast('Web Audio is not supported in this browser.', 'crimson');
-        return;
-      }
-
-      if (!musicEngine.droneOsc) {
-        const drone = ctx.createOscillator();
-        const droneFilter = ctx.createBiquadFilter();
-        const droneGain = ctx.createGain();
-        drone.type = 'sine';
-        drone.frequency.value = 73.42;
-        droneFilter.type = 'lowpass';
-        droneFilter.frequency.value = 180;
-        droneGain.gain.value = 0.14;
-        drone.connect(droneFilter);
-        droneFilter.connect(droneGain);
-        droneGain.connect(musicEngine.masterGain);
-        drone.start();
-        musicEngine.droneOsc = drone;
-        musicEngine.droneGain = droneGain;
-      }
-
-      musicEngine.isPlaying = true;
-      updateMusicUI();
-
-      playShamisenNote(musicEngine.melodyPattern[musicEngine.stepIndex]);
-      musicEngine.stepIndex = (musicEngine.stepIndex + 1) % musicEngine.melodyPattern.length;
-
-      musicEngine.loopTimer = setInterval(() => {
-        if (!musicEngine.isPlaying) return;
-        const note = musicEngine.melodyPattern[musicEngine.stepIndex];
-        if (note) playShamisenNote(note);
-        musicEngine.stepIndex = (musicEngine.stepIndex + 1) % musicEngine.melodyPattern.length;
-      }, 620);
-    }
-
-    function stopAmbientMusic() {
-      musicEngine.isPlaying = false;
-      if (musicEngine.customAudioEl) musicEngine.customAudioEl.pause();
-      if (musicEngine.loopTimer) {
-        clearInterval(musicEngine.loopTimer);
-        musicEngine.loopTimer = null;
-      }
-      if (musicEngine.droneOsc) {
-        try { musicEngine.droneOsc.stop(); } catch (e) {}
-        musicEngine.droneOsc.disconnect();
-        musicEngine.droneOsc = null;
-      }
-      updateMusicUI();
-    }
-
-    function setMusicVolume(val) {
-      musicEngine.volume = Math.max(0, Math.min(1, parseFloat(val)));
-      if (musicEngine.volume > 0 && musicEngine.isMuted) musicEngine.isMuted = false;
-      if (musicEngine.masterGain && musicEngine.audioCtx) {
-        musicEngine.masterGain.gain.setTargetAtTime(
-          musicEngine.isMuted ? 0 : musicEngine.volume,
-          musicEngine.audioCtx.currentTime,
-          0.05
-        );
-      }
-      if (musicEngine.customAudioEl) {
-        musicEngine.customAudioEl.volume = musicEngine.isMuted ? 0 : musicEngine.volume;
-      }
-      document.getElementById('musicVolume').value = musicEngine.volume;
-      document.getElementById('musicVolumeMobile').value = musicEngine.volume;
-      updateMusicUI();
-    }
-
-    function toggleMusicMute() {
-      musicEngine.isMuted = !musicEngine.isMuted;
-      if (musicEngine.masterGain && musicEngine.audioCtx) {
-        musicEngine.masterGain.gain.setTargetAtTime(
-          musicEngine.isMuted ? 0 : musicEngine.volume,
-          musicEngine.audioCtx.currentTime,
-          0.05
-        );
-      }
-      if (musicEngine.customAudioEl) {
-        musicEngine.customAudioEl.volume = musicEngine.isMuted ? 0 : musicEngine.volume;
-      }
-      updateMusicUI();
-    }
-
-    function updateMusicUI() {
-      const iconPlay = document.getElementById('iconPlay');
-      const iconPause = document.getElementById('iconPause');
-      const eq = document.getElementById('eqVisualizer');
-      const iconVolOn = document.getElementById('iconVolOn');
-      const iconVolOff = document.getElementById('iconVolOff');
-
-      if (musicEngine.isPlaying) {
-        iconPlay.classList.add('hidden');
-        iconPause.classList.remove('hidden');
-        eq.classList.add('eq-playing');
-      } else {
-        iconPlay.classList.remove('hidden');
-        iconPause.classList.add('hidden');
-        eq.classList.remove('eq-playing');
-      }
-
-      if (musicEngine.isMuted || musicEngine.volume === 0) {
-        iconVolOn.classList.add('hidden');
-        iconVolOff.classList.remove('hidden');
-      } else {
-        iconVolOn.classList.remove('hidden');
-        iconVolOff.classList.add('hidden');
-      }
-    }
-
-    function initMusicControls() {
-      document.getElementById('musicPlayBtn').addEventListener('click', () => {
-        if (musicEngine.isPlaying) {
-          stopAmbientMusic();
-        } else {
-          startAmbientMusic();
-          showToast('Shinobi Ambient Soundscape Activated', 'crimson');
-        }
-      });
-
-      document.getElementById('musicVolume').addEventListener('input', (e) => setMusicVolume(e.target.value));
-      document.getElementById('musicVolumeMobile').addEventListener('input', (e) => setMusicVolume(e.target.value));
-      document.getElementById('musicMuteBtn').addEventListener('click', toggleMusicMute);
-    }
-
-    /* -------------------------------------------------------------------------
-     * 4. EDITABLE BIO (LOCALSTORAGE PERSISTED)
-     * ------------------------------------------------------------------------- */
-    function initBioSection() {
-      const display = document.getElementById('bioDisplay');
-      const editorWrap = document.getElementById('bioEditorWrap');
-      const textarea = document.getElementById('bioTextarea');
-      const editBtn = document.getElementById('editBioBtn');
-      const saveBtn = document.getElementById('saveBioBtn');
-      const cancelBtn = document.getElementById('cancelBioBtn');
-
-      let currentBio = DEFAULT_BIO_TEXT;
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_BIO);
-        if (saved && saved.trim()) currentBio = saved;
-      } catch (e) {}
-
-      function renderBio() {
-        const paragraphs = currentBio.split(/\n+/).filter(Boolean);
-        display.innerHTML = paragraphs.map(p => <p>${escapeHtml(p)}</p>).join('');
-      }
-
-      editBtn.addEventListener('click', () => {
-        textarea.value = currentBio;
-        display.classList.add('hidden');
-        editorWrap.classList.remove('hidden');
-        textarea.focus();
-      });
-
-      cancelBtn.addEventListener('click', () => {
-        editorWrap.classList.add('hidden');
-        display.classList.remove('hidden');
-      });
-
-      saveBtn.addEventListener('click', () => {
-        const updated = textarea.value.trim();
-        if (!updated) {
-          showToast('Bio cannot be empty.', 'crimson');
-          return;
-        }
-        currentBio = updated;
-        try { localStorage.setItem(STORAGE_KEY_BIO, currentBio); } catch (e) {}
-        renderBio();
-        editorWrap.classList.add('hidden');
-        display.classList.remove('hidden');
-        showToast('Shinobi Bio Updated!', 'success');
-      });
-
-      renderBio();
-    }
-
-    /* -------------------------------------------------------------------------
-     * 5. LAB TASKS SUBMISSION BIN TERM FILTERING
-     * ------------------------------------------------------------------------- */
-    function initSubmissionBin() {
-      const tabs = document.querySelectorAll('.term-tab');
-      const cards = document.querySelectorAll('.lab-bin-card');
-      const emptyState = document.getElementById('emptyBinState');
-      const heroCount = document.getElementById('heroSubmissionCount');
-
-      // Sync hero counter automatically to total number of cards in HTML
-      if (heroCount) {
-        heroCount.textContent = String(cards.length).padStart(2, '0');
-      }
-
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const selectedTerm = tab.getAttribute('data-term');
-
-          tabs.forEach(t => {
-            if (t === tab) {
-              t.className = 'term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-crimson text-white border-crimson-bright shadow-[0_0_15px_rgba(217,4,41,0.45)]';
-            } else {
-              t.className = 'term-tab px-4 py-2 rounded-xl font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider border transition-all bg-charcoal/80 text-gray-300 border-white/15 hover:border-crimson/55 hover:text-white';
-            }
-          });
-
-          let visibleCount = 0;
-          cards.forEach(card => {
-            const cardTerm = card.getAttribute('data-term');
-            if (selectedTerm === 'all' || cardTerm === selectedTerm) {
-              card.classList.remove('hidden');
-              visibleCount++;
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-
-          if (visibleCount === 0) {
-            emptyState.classList.remove('hidden');
-          } else {
-            emptyState.classList.add('hidden');
-          }
-        });
-      });
-    }
-
-    /* -------------------------------------------------------------------------
-     * 6. NAVIGATION & SCROLL REVEAL
-     * ------------------------------------------------------------------------- */
-    function initNavigationAndObservers() {
-      const menuBtn = document.getElementById('mobileMenuBtn');
-      const menu = document.getElementById('mobileMenu');
-      const openIcon = document.getElementById('menuOpenIcon');
-      const closeIcon = document.getElementById('menuCloseIcon');
-
-      function toggleMobileMenu(forceClose = false) {
-        const isHidden = menu.classList.contains('hidden');
-        if (forceClose || !isHidden) {
-          menu.classList.add('hidden');
-          openIcon.classList.remove('hidden');
-          closeIcon.classList.add('hidden');
-        } else {
-          menu.classList.remove('hidden');
-          openIcon.classList.add('hidden');
-          closeIcon.classList.remove('hidden');
-        }
-      }
-
-      menuBtn.addEventListener('click', () => toggleMobileMenu(false));
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
-      });
-
-      document.getElementById('copyEmailBtn').addEventListener('click', () => {
-        const email = document.getElementById('contactEmailText').textContent.trim();
-        copyTextToClipboard(email, Copied ${email} to clipboard!);
-      });
-
-      document.getElementById('footerYear').textContent = new Date().getFullYear();
-
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-    }
-
-    /* -------------------------------------------------------------------------
-     * 7. INITIALIZE PORTFOLIO
-     * ------------------------------------------------------------------------- */
-    window.addEventListener('DOMContentLoaded', () => {
-      initChakraCanvas();
-      initSharinganInteraction();
-      initMusicControls();
-      initBioSection();
-      initSubmissionBin();
-      initNavigationAndObservers();
     });
+
+    // Hero Interactive Sharingan Toggle (3-Tomoe <-> Madara Eternal Mangekyo)
+    const madaraEye = document.getElementById('madaraEye');
+    const eyeStatus = document.getElementById('eyeStatus');
+    madaraEye.addEventListener('click', () => {
+      const isActive = madaraEye.classList.toggle('active');
+      madaraEye.setAttribute('aria-pressed', String(isActive));
+      eyeStatus.textContent = isActive
+        ? 'MADARA MANGEKYŌ ACTIVE · CLICK TO DEACTIVATE'
+        : 'SHARINGAN · CLICK TO ACTIVATE';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    }), {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
