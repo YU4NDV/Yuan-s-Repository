@@ -6,107 +6,665 @@
   <meta name="theme-color" content="#09090d">
   <meta name="description" content="Markus Yuan D. Vindua | Naruto Shippuden-inspired student portfolio">
   <title>Markus Yuan D. Vindua | Shinobi Portfolio</title>
+
   <style>
+    /* =========================================================================
+       1. BASE STYLES & THEME VARIABLES
+       ========================================================================= */
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
-    :root{--bg:#09090d;--panel:#121219;--panel2:#191923;--red:#d51f32;--red2:#ff4052;--text:#f4f0ee;--muted:#a6a0a5;--line:rgba(255,255,255,.1);--gold:#c5a36b}
-    *{box-sizing:border-box;scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 80% 15%,rgba(213,31,50,.15),transparent 28%),radial-gradient(circle at 10% 75%,rgba(119,0,15,.13),transparent 25%),linear-gradient(135deg,#09090d,#0d0c12 55%,#09090d)}
-    a{color:inherit;text-decoration:none}
-    .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:rgba(9,9,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-    .brand{font:700 1rem Cinzel,serif;letter-spacing:2px}.brand span{color:var(--red2)}
-    .navlinks{display:flex;gap:25px;font-size:.82rem;color:var(--muted)}.navlinks a:hover{color:var(--red2)}
-    .menu{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
-    .hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:130px 10% 80px;position:relative}
-    .eyebrow{color:var(--red2);font-size:.76rem;font-weight:800;letter-spacing:4px;text-transform:uppercase}
-    h1{font:800 clamp(2.8rem,6vw,5.7rem)/1.03 Cinzel,serif;margin:18px 0 20px;letter-spacing:-2px}
-    h1 span{color:var(--red2);text-shadow:0 0 28px rgba(213,31,50,.3)}
-    .hero p{max-width:580px;color:var(--muted);font-size:1.02rem}
-    .actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
-    .btn{padding:12px 21px;border:1px solid var(--red);background:var(--red);border-radius:4px;font-weight:800;font-size:.82rem;letter-spacing:.5px;transition:.25s;cursor:pointer;color:white}
-    .btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #d51f3240;background:var(--red2)}
-    .btn.ghost{background:transparent;border-color:var(--line)}.btn.ghost:hover{border-color:var(--red2)}
 
-    /* HERO INTERACTIVE SHARINGAN (3-TOMOE -> MADARA ETERNAL MANGEKYO) */
-    .eye-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:390px;gap:18px}
-    .orbit{position:absolute;width:370px;height:370px;border:1px dashed #d51f3266;border-radius:50%;animation:spin 24s linear infinite;pointer-events:none}
-    .orbit:after{content:"";position:absolute;top:25px;left:45px;width:9px;height:9px;border-radius:50%;background:var(--red2);box-shadow:0 0 15px var(--red2)}
-    .madara-btn{position:relative;width:min(310px,70vw);aspect-ratio:1;border-radius:50%;padding:0;border:0;background:transparent;cursor:pointer;outline:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .45s ease;filter:drop-shadow(0 0 24px rgba(194,14,46,.35))}
-    .madara-btn:hover{transform:scale(1.04);filter:drop-shadow(0 0 38px rgba(255,46,76,.62))}
-    .madara-btn:active{transform:scale(.96)}
-    .madara-btn.active{filter:drop-shadow(0 0 56px rgba(255,30,60,.95))}
-    .madara-btn svg{width:100%;height:100%;display:block;overflow:visible}
+    :root {
+      --bg: #09090d;
+      --panel: #121219;
+      --panel2: #191923;
+      --red: #d51f32;
+      --red2: #ff4052;
+      --text: #f4f0ee;
+      --muted: #a6a0a5;
+      --line: rgba(255, 255, 255, .1);
+      --gold: #c5a36b;
+    }
 
-    /* Layer transitions between 3-Tomoe and Madara Eternal Mangekyo */
-    .madara-btn .tomoe-layer,.madara-btn .madara-layer{transform-origin:250px 250px;transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .55s ease}
-    .madara-btn .tomoe-layer{opacity:1;transform:rotate(0deg) scale(1)}
-    .madara-btn .madara-layer{opacity:0;transform:rotate(-220deg) scale(.3)}
-    .madara-btn.active .tomoe-layer{opacity:0;transform:rotate(220deg) scale(.3)}
-    .madara-btn.active .madara-layer{opacity:1;transform:rotate(0deg) scale(1)}
-    .madara-btn.active .madara-spin{transform-origin:250px 250px;animation:spin 16s .65s linear infinite}
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-    .madara-btn .pulse-ring{transform-origin:250px 250px;opacity:0;transition:opacity .4s ease}
-    .madara-btn.active .pulse-ring{opacity:1;animation:ringPulse 2.2s ease-in-out infinite}
-    .eye-status{font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);transition:color .3s ease}
-    .madara-btn.active + .eye-status{color:var(--red2);text-shadow:0 0 12px rgba(255,64,82,.55)}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-    .scroll{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:3px;color:#777}
-    section{padding:90px 10%;scroll-margin-top:70px}.section-head{margin-bottom:35px}.section-head h2{font:700 clamp(1.8rem,4vw,2.8rem) Cinzel,serif;margin:8px 0}.section-head p{color:var(--muted);margin:0}
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-    .panel{background:linear-gradient(145deg,#171720,#101016);border:1px solid var(--line);padding:28px;border-radius:8px;transition:.3s}
-    .panel:hover{border-color:#d51f3277;transform:translateY(-5px);box-shadow:0 15px 35px #0006}
-    .panel h3{font:600 1.15rem Cinzel,serif;margin-top:0}.panel p{color:var(--muted);margin-bottom:0}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:15px;background:#0c0c12;border:1px solid var(--line);text-align:center;border-radius:5px}.stat strong{display:block;color:var(--red2);font:700 1.4rem Cinzel,serif}.stat span{font-size:.72rem;color:var(--muted)}
-    .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-    .lab-card{position:relative;overflow:hidden;min-height:220px;display:flex;flex-direction:column}
-    .lab-card:before{content:"";position:absolute;right:-35px;top:-45px;width:130px;height:130px;border:1px solid #d51f3244;border-radius:50%;box-shadow:0 0 0 15px #d51f3210,0 0 0 30px #d51f3208}
-    .lab-number{color:var(--red2);font-size:.72rem;font-weight:800;letter-spacing:2px}
-    .lab-card h3{margin:10px 0 6px}.lab-card p{color:var(--muted);font-size:.88rem;flex:1}
-    .lab-card a{color:#ff6674;font-size:.8rem;font-weight:700;margin-top:12px;transition:.2s}.lab-card a:hover{letter-spacing:1px}
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-list{display:grid;gap:12px}.contact-item{padding:13px 15px;background:#0c0c12;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:.9rem}.contact-item b{color:var(--text);margin-right:8px}
-    footer{padding:28px 10%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:.75rem}
-    .akatsuki{color:var(--red2)}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(213, 31, 50, .15), transparent 28%),
+        radial-gradient(circle at 10% 75%, rgba(119, 0, 15, .13), transparent 25%),
+        linear-gradient(135deg, #09090d, #0d0c12 55%, #09090d);
+    }
 
-    @keyframes spin{to{transform:rotate(360deg)}}
-    @keyframes ringPulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.06);opacity:.95}}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-    @media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:140px}.hero p{margin:auto}.actions{justify-content:center}.eye-wrap{min-height:340px}.labs{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:600px){.nav{padding:14px 5%}.menu{display:block}.navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#0d0c12;padding:20px 7%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}section{padding:70px 6%}.hero{padding-left:6%;padding-right:6%}.about-grid,.contact-grid{grid-template-columns:1fr}.labs{grid-template-columns:1fr}.orbit{width:300px;height:300px}.eye-wrap{min-height:320px}.stats{grid-template-columns:repeat(3,1fr)}}
+    /* =========================================================================
+       2. NAVIGATION BAR
+       ========================================================================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 7%;
+      background: rgba(9, 9, 13, .82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
 
-    /* DUAL ITACHI SHARINGAN INTRO (EYES ONLY, NO ITACHI TEXT) */
-    .mangekyo-gate{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 48%,#29030b 0%,#090206 52%,#020102 88%);transition:opacity .75s ease,visibility .75s ease}
-    .mangekyo-gate.activating{background:radial-gradient(circle at 50% 48%,#630519 0%,#140107 55%,#020102 90%);transition:background .35s ease}
-    .mangekyo-gate.leave{opacity:0;visibility:hidden;pointer-events:none}
-    .mangekyo-gate:before{content:"";position:absolute;width:min(94vw,1060px);height:min(46vw,480px);border:1px solid #a80c2828;border-radius:50%;box-shadow:0 0 90px #c0003024,inset 0 0 90px #c0003018;animation:gatePulse 4s ease-in-out infinite}
-    .mangekyo-pair{display:flex;align-items:center;justify-content:center;gap:clamp(24px,6vw,96px);z-index:1;padding:0 5vw;transition:transform .85s cubic-bezier(.22,1,.36,1)}
-    .mangekyo-gate.activating .mangekyo-pair{transform:scale(1.4)}
-    .mangekyo-eye{width:min(38vw,330px);aspect-ratio:1;position:relative;filter:drop-shadow(0 0 28px #e00035b5);animation:eyeArrival 1.1s cubic-bezier(.16,.8,.2,1) both;transition:filter .35s ease}
-    .mangekyo-eye.right{animation-delay:.12s}
-    .mangekyo-gate.activating .mangekyo-eye{filter:drop-shadow(0 0 60px #ff1a45) brightness(1.3)}
-    .mangekyo-eye svg{width:100%;height:100%;display:block;overflow:visible}
-    .mangekyo-eye .itachi-blades{transform-origin:250px 250px;animation:itachiIdleSpin 20s linear infinite}
-    .mangekyo-gate.activating .itachi-blades{animation:itachiClickSpin .8s cubic-bezier(.4,0,.2,1) forwards}
-    .gate-flash{position:absolute;inset:0;z-index:4;background:radial-gradient(circle,rgba(255,24,62,.5) 0%,rgba(130,0,22,.85) 65%,#050103 100%);opacity:0;pointer-events:none;transition:opacity .45s ease}
-    .mangekyo-gate.activating .gate-flash{opacity:1}
-    .gate-caption{position:absolute;z-index:3;bottom:8vh;width:100%;text-align:center;opacity:0;animation:hintAppear .7s 1.1s forwards;transition:opacity .25s ease}
-    .mangekyo-gate.activating .gate-caption{opacity:0 !important}
-    .gate-hint{color:#b94659;font:600 .68rem Inter,Arial,sans-serif;letter-spacing:.42em}
+    .brand {
+      font: 700 1rem Cinzel, serif;
+      letter-spacing: 2px;
+    }
 
-    @keyframes eyeArrival{0%{opacity:0;transform:scale(.55) rotate(-35deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
-    @keyframes itachiIdleSpin{to{transform:rotate(360deg)}}
-    @keyframes itachiClickSpin{0%{transform:rotate(0deg) scale(1)}100%{transform:rotate(720deg) scale(1.16)}}
-    @keyframes gatePulse{0%,100%{transform:scale(.95);opacity:.4}50%{transform:scale(1.04);opacity:.85}}
-    @keyframes hintAppear{to{opacity:.9}}
-    @media(max-width:600px){.mangekyo-pair{gap:18px}.mangekyo-eye{width:41vw}}
-    @media(prefers-reduced-motion:reduce){.mangekyo-eye,.mangekyo-eye .itachi-blades,.mangekyo-gate:before,.madara-btn.active .madara-spin{animation:none}.gate-caption{opacity:.9}}
+    .brand span {
+      color: var(--red2);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 25px;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+
+    .navlinks a:hover {
+      color: var(--red2);
+    }
+
+    .menu {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       3. HERO SECTION & INTERACTIVE SHARINGAN EYE
+       ========================================================================= */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 45px;
+      padding: 130px 10% 80px;
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--red2);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font: 800 clamp(2.8rem, 6vw, 5.7rem)/1.03 Cinzel, serif;
+      margin: 18px 0 20px;
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: var(--red2);
+      text-shadow: 0 0 28px rgba(213, 31, 50, .3);
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 21px;
+      border: 1px solid var(--red);
+      background: var(--red);
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: .82rem;
+      letter-spacing: .5px;
+      transition: .25s;
+      cursor: pointer;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px #d51f3240;
+      background: var(--red2);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--red2);
+    }
+
+    .eye-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 390px;
+      gap: 18px;
+    }
+
+    .madara-btn {
+      position: relative;
+      width: min(310px, 70vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .45s ease;
+      filter: drop-shadow(0 0 24px rgba(194, 14, 46, .35));
+    }
+
+    .madara-btn:hover {
+      transform: scale(1.04);
+      filter: drop-shadow(0 0 38px rgba(255, 46, 76, .62));
+    }
+
+    .madara-btn:active {
+      transform: scale(.96);
+    }
+
+    .madara-btn.active {
+      filter: drop-shadow(0 0 56px rgba(255, 30, 60, .95));
+    }
+
+    .madara-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .madara-btn .tomoe-layer,
+    .madara-btn .madara-layer {
+      transform-origin: 250px 250px;
+      transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .55s ease;
+    }
+
+    .madara-btn .tomoe-layer {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .madara-btn .madara-layer {
+      opacity: 0;
+      transform: rotate(-220deg) scale(.3);
+    }
+
+    .madara-btn.active .tomoe-layer {
+      opacity: 0;
+      transform: rotate(220deg) scale(.3);
+    }
+
+    .madara-btn.active .madara-layer {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    .madara-btn.active .madara-spin {
+      transform-origin: 250px 250px;
+      animation: spin 16s .65s linear infinite;
+    }
+
+    .madara-btn .pulse-ring {
+      transform-origin: 250px 250px;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .madara-btn.active .pulse-ring {
+      opacity: 1;
+      animation: ringPulse 2.2s ease-in-out infinite;
+    }
+
+    .eye-status {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .3s ease;
+    }
+
+    .madara-btn.active + .eye-status {
+      color: var(--red2);
+      text-shadow: 0 0 12px rgba(255, 64, 82, .55);
+    }
+
+    .scroll {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .7rem;
+      letter-spacing: 3px;
+      color: #777;
+    }
+
+    /* =========================================================================
+       4. CONTENT SECTIONS, CARDS, LABS & CONTACT
+       ========================================================================= */
+    section {
+      padding: 90px 10%;
+      scroll-margin-top: 70px;
+    }
+
+    .section-head {
+      margin-bottom: 35px;
+    }
+
+    .section-head h2 {
+      font: 700 clamp(1.8rem, 4vw, 2.8rem) Cinzel, serif;
+      margin: 8px 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #171720, #101016);
+      border: 1px solid var(--line);
+      padding: 28px;
+      border-radius: 8px;
+      transition: .3s;
+    }
+
+    .panel:hover {
+      border-color: #d51f3277;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #0006;
+    }
+
+    .panel h3 {
+      font: 600 1.15rem Cinzel, serif;
+      margin-top: 0;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 15px;
+      background: #0c0c12;
+      border: 1px solid var(--line);
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--red2);
+      font: 700 1.4rem Cinzel, serif;
+    }
+
+    .stat span {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    .labs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .lab-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lab-card:before {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: -45px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid #d51f3244;
+      border-radius: 50%;
+      box-shadow: 0 0 0 15px #d51f3210, 0 0 0 30px #d51f3208;
+    }
+
+    .lab-number {
+      color: var(--red2);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .lab-card h3 {
+      margin: 10px 0 6px;
+    }
+
+    .lab-card p {
+      color: var(--muted);
+      font-size: .88rem;
+      flex: 1;
+    }
+
+    .lab-card a {
+      color: #ff6674;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-top: 12px;
+      transition: .2s;
+    }
+
+    .lab-card a:hover {
+      letter-spacing: 1px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      padding: 13px 15px;
+      background: #0c0c12;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .contact-item b {
+      color: var(--text);
+      margin-right: 8px;
+    }
+
+    footer {
+      padding: 28px 10%;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #777;
+      font-size: .75rem;
+    }
+
+    .akatsuki {
+      color: var(--red2);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* =========================================================================
+       5. INTRO OVERLAY & KEYFRAME ANIMATIONS
+       ========================================================================= */
+    .mangekyo-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      background: radial-gradient(circle at 50% 48%, #29030b 0%, #090206 52%, #020102 88%);
+      transition: opacity .75s ease, visibility .75s ease;
+    }
+
+    .mangekyo-gate.activating {
+      background: radial-gradient(circle at 50% 48%, #630519 0%, #140107 55%, #020102 90%);
+      transition: background .35s ease;
+    }
+
+    .mangekyo-gate.leave {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .mangekyo-gate:before {
+      content: "";
+      position: absolute;
+      width: min(94vw, 1060px);
+      height: min(46vw, 480px);
+      border: 1px solid #a80c2828;
+      border-radius: 50%;
+      box-shadow: 0 0 90px #c0003024, inset 0 0 90px #c0003018;
+      animation: gatePulse 4s ease-in-out infinite;
+    }
+
+    .mangekyo-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 6vw, 96px);
+      z-index: 1;
+      padding: 0 5vw;
+      transition: transform .85s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .mangekyo-gate.activating .mangekyo-pair {
+      transform: scale(1.4);
+    }
+
+    .mangekyo-eye {
+      width: min(38vw, 330px);
+      aspect-ratio: 1;
+      position: relative;
+      filter: drop-shadow(0 0 28px #e00035b5);
+      animation: eyeArrival 1.1s cubic-bezier(.16, .8, .2, 1) both;
+      transition: filter .35s ease;
+    }
+
+    .mangekyo-eye.right {
+      animation-delay: .12s;
+    }
+
+    .mangekyo-gate.activating .mangekyo-eye {
+      filter: drop-shadow(0 0 60px #ff1a45) brightness(1.3);
+    }
+
+    .mangekyo-eye svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .mangekyo-eye .itachi-blades {
+      transform-origin: 250px 250px;
+      animation: itachiIdleSpin 20s linear infinite;
+    }
+
+    .mangekyo-gate.activating .itachi-blades {
+      animation: itachiClickSpin .8s cubic-bezier(.4, 0, .2, 1) forwards;
+    }
+
+    .gate-flash {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: radial-gradient(circle, rgba(255, 24, 62, .5) 0%, rgba(130, 0, 22, .85) 65%, #050103 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s ease;
+    }
+
+    .mangekyo-gate.activating .gate-flash {
+      opacity: 1;
+    }
+
+    .gate-caption {
+      position: absolute;
+      z-index: 3;
+      bottom: 8vh;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      animation: hintAppear .7s 1.1s forwards;
+      transition: opacity .25s ease;
+    }
+
+    .mangekyo-gate.activating .gate-caption {
+      opacity: 0 !important;
+    }
+
+    .gate-hint {
+      color: #b94659;
+      font: 600 .68rem Inter, Arial, sans-serif;
+      letter-spacing: .42em;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: .45; }
+      50% { transform: scale(1.06); opacity: .95; }
+    }
+
+    @keyframes eyeArrival {
+      0% { opacity: 0; transform: scale(.55) rotate(-35deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes itachiIdleSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes itachiClickSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(720deg) scale(1.16); }
+    }
+
+    @keyframes gatePulse {
+      0%, 100% { transform: scale(.95); opacity: .4; }
+      50% { transform: scale(1.04); opacity: .85; }
+    }
+
+    @keyframes hintAppear {
+      to { opacity: .9; }
+    }
+
+    /* =========================================================================
+       6. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================= */
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 140px; }
+      .hero p { margin: auto; }
+      .actions { justify-content: center; }
+      .eye-wrap { min-height: 340px; }
+      .labs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav { padding: 14px 5%; }
+      .menu { display: block; }
+      .navlinks { display: none; position: absolute; top: 60px; left: 0; right: 0; background: #0d0c12; padding: 20px 7%; flex-direction: column; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      section { padding: 70px 6%; }
+      .hero { padding-left: 6%; padding-right: 6%; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .labs { grid-template-columns: 1fr; }
+      .eye-wrap { min-height: 320px; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .mangekyo-pair { gap: 18px; }
+      .mangekyo-eye { width: 41vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mangekyo-eye,
+      .mangekyo-eye .itachi-blades,
+      .mangekyo-gate:before,
+      .madara-btn.active .madara-spin { animation: none; }
+      .gate-caption { opacity: .9; }
+    }
   </style>
 </head>
-<body>
 
-  <!-- INTRO: TWO CIRCULAR ITACHI MANGEKYO SHARINGAN EYES ONLY -->
+<body>
+  <!-- =======================================================================
+       INTRO SCREEN: DUAL ITACHI MANGEKYO SHARINGAN EYES (NO EDIT NEEDED)
+       ======================================================================= -->
   <div class="mangekyo-gate" id="mangekyoGate" aria-label="Mangekyo Sharingan intro">
     <div class="mangekyo-pair" aria-hidden="true">
-      <!-- LEFT EYE -->
       <div class="mangekyo-eye left">
         <svg viewBox="0 0 500 500" role="img">
           <defs>
@@ -129,7 +687,6 @@
         </svg>
       </div>
 
-      <!-- RIGHT EYE -->
       <div class="mangekyo-eye right">
         <svg viewBox="0 0 500 500" role="img">
           <defs>
@@ -155,10 +712,13 @@
 
     <div class="gate-flash"></div>
     <div class="gate-caption">
-      <div class="gate-hint">CLICK TO ACTIVATE & ENTER</div>
+      <div class="gate-hint">CLICK TO ACTIVATE &amp; ENTER</div>
     </div>
   </div>
 
+  <!-- =======================================================================
+       TOP NAVIGATION
+       ======================================================================= -->
   <nav class="nav">
     <a class="brand" href="#home">YUAN<span>.</span></a>
     <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
@@ -171,17 +731,21 @@
   </nav>
 
   <main>
+    <!-- =====================================================================
+         HERO SECTION & INTERACTIVE EYE (3-TOMOE <-> MADARA MANGEKYO)
+         ===================================================================== -->
     <header class="hero" id="home">
       <div class="hero-copy reveal">
         <div class="eyebrow">忍者 · Student Portfolio</div>
         <h1>MARKUS YUAN<br><span>D. VINDUA</span></h1>
         <p>Every shinobi has a path. This is mine. Welcome to my digital portfolio, where I document my journey, skills, and laboratory missions as an IT student.</p>
-        <div class="actions"><a class="btn" href="#labs">VIEW MY MISSIONS</a><a class="btn ghost" href="#about">GET TO KNOW ME</a></div>
+        <div class="actions">
+          <a class="btn" href="#labs">VIEW MY MISSIONS</a>
+          <a class="btn ghost" href="#about">GET TO KNOW ME</a>
+        </div>
       </div>
 
-      <!-- INTERACTIVE SHARINGAN: 3-TOMOE (DEACTIVATED) -> MADARA ETERNAL MANGEKYO (ACTIVATED) -->
       <div class="eye-wrap reveal">
-        <div class="orbit"></div>
         <button class="madara-btn" id="madaraEye" type="button" aria-pressed="false" aria-label="Toggle Sharingan activation">
           <svg viewBox="0 0 500 500" role="img">
             <defs>
@@ -192,10 +756,9 @@
               </radialGradient>
             </defs>
 
-            <!-- Outer Black Iris Border -->
             <circle cx="250" cy="250" r="236" fill="url(#madaraRedGrad)" stroke="#090709" stroke-width="20"/>
 
-            <!-- DEACTIVATED: Regular 3-Tomoe Sharingan -->
+            <!-- Deactivated: 3-Tomoe Sharingan -->
             <g class="tomoe-layer">
               <circle cx="250" cy="250" r="134" fill="none" stroke="#090709" stroke-width="7"/>
               <g fill="#090709">
@@ -215,15 +778,13 @@
               <circle cx="250" cy="250" r="40" fill="#090709"/>
             </g>
 
-            <!-- ACTIVATED: Madara Eternal Mangekyo Sharingan -->
+            <!-- Activated: Madara Eternal Mangekyo Sharingan -->
             <g class="madara-layer">
               <g class="madara-spin">
-                <!-- Outer 3 Spokes Connecting to Rim -->
                 <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
                 <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round" transform="rotate(120 250 250)"/>
                 <path d="M 250 18 L 250 96" stroke="#090709" stroke-width="24" stroke-linecap="round" transform="rotate(240 250 250)"/>
 
-                <!-- 3 Curved Swirls & Red Tomoe Rings -->
                 <g>
                   <path d="M 250 100 C 345 100, 405 178, 378 268" fill="none" stroke="#090709" stroke-width="24" stroke-linecap="round"/>
                   <circle cx="250" cy="138" r="38" fill="#c4121f" stroke="#090709" stroke-width="20"/>
@@ -237,12 +798,10 @@
                   <circle cx="250" cy="138" r="38" fill="#c4121f" stroke="#090709" stroke-width="20"/>
                 </g>
 
-                <!-- Center Black Pupil -->
                 <circle cx="250" cy="250" r="38" fill="#090709"/>
               </g>
             </g>
 
-            <!-- Activated Glow Ring -->
             <circle class="pulse-ring" cx="250" cy="250" r="236" fill="none" stroke="#ff2b4a" stroke-width="8"/>
           </svg>
         </button>
@@ -252,81 +811,301 @@
       <div class="scroll">SCROLL TO EXPLORE ↓</div>
     </header>
 
+    <!-- =====================================================================
+         ABOUT SECTION (EDIT: YOUR STORY & SHINOBI PROFILE DETAILS)
+         ===================================================================== -->
     <section id="about">
-      <div class="section-head reveal"><div class="eyebrow">01 / THE SHINOBI</div><h2>About <span class="akatsuki">Me</span></h2><p>A little introduction before we begin the mission.</p></div>
+      <div class="section-head reveal">
+        <div class="eyebrow">01 / THE SHINOBI</div>
+        <h2>About <span class="akatsuki">Me</span></h2>
+        <p>A little introduction before we begin the mission.</p>
+      </div>
+
       <div class="about-grid">
-        <article class="panel reveal"><h3>My Story</h3><p>I'm <b>Markus Yuan D. Vindua</b>, an IT student building my technical foundation one task at a time. I enjoy learning how systems work, solving algorithmic problems, and turning ideas into practical projects. This portfolio serves as my mission log.</p></article>
-        <article class="panel reveal"><h3>Shinobi Profile</h3><p><b class="akatsuki">Affiliation:</b> BS Information Technology<br><b class="akatsuki">Rank:</b> IT Student<br><b class="akatsuki">Specialty:</b> Programming, logic, and problem-solving<br><b class="akatsuki">Current Mission:</b> Improve every day</p>
-          <div class="stats"><div class="stat"><strong>01</strong><span>FOCUS</span></div><div class="stat"><strong>∞</strong><span>LEARNING</span></div><div class="stat"><strong>100%</strong><span>EFFORT</span></div></div>
+        <article class="panel reveal">
+          <h3>My Story</h3>
+          <!-- EDIT: Customize your introduction below -->
+          <p>I'm <b>Markus Yuan D. Vindua</b>, an IT student building my technical foundation one task at a time. I enjoy learning how systems work, solving algorithmic problems, and turning ideas into practical projects. This portfolio serves as my mission log.</p>
+        </article>
+
+        <article class="panel reveal">
+          <h3>Shinobi Profile</h3>
+          <!-- EDIT: Update your affiliation, rank, specialty, and current mission -->
+          <p>
+            <b class="akatsuki">Affiliation:</b> BS Information Technology<br>
+            <b class="akatsuki">Rank:</b> IT Student<br>
+            <b class="akatsuki">Specialty:</b> Programming, logic, and problem-solving<br>
+            <b class="akatsuki">Current Mission:</b> Improve every day
+          </p>
+          <div class="stats">
+            <div class="stat"><strong>01</strong><span>FOCUS</span></div>
+            <div class="stat"><strong>∞</strong><span>LEARNING</span></div>
+            <div class="stat"><strong>100%</strong><span>EFFORT</span></div>
+          </div>
         </article>
       </div>
     </section>
 
+    <!-- =====================================================================
+         LABORATORY TASKS (EDIT: TITLES, DESCRIPTIONS & REPO/TASK LINKS)
+         ===================================================================== -->
     <section id="labs">
-      <div class="section-head reveal"><div class="eyebrow">02 / MISSION ARCHIVE</div><h2>Laboratory <span class="akatsuki">Tasks</span></h2><p>A collection of my academic missions and coding exercises.</p></div>
+      <div class="section-head reveal">
+        <div class="eyebrow">02 / MISSION ARCHIVE</div>
+        <h2>Laboratory <span class="akatsuki">Tasks</span></h2>
+        <p>A collection of my academic missions and coding exercises.</p>
+      </div>
+
       <div class="labs" id="labGrid">
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 001</span><h3>Laboratory Task 01</h3><p>Write a short description of your first laboratory activity here.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 002</span><h3>Laboratory Task 02</h3><p>Add the topic, objective, or a short summary of this activity.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 003</span><h3>Laboratory Task 03</h3><p>Replace this placeholder with details about your next task.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 004</span><h3>Laboratory Task 04</h3><p>Include a brief explanation and link to your submitted work.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 005</span><h3>Laboratory Task 05</h3><p>Use this card for another coding exercise or laboratory output.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
-        <article class="panel lab-card reveal"><span class="lab-number">MISSION 006</span><h3>Bonus Mission</h3><p>Showcase an extra project, achievement, or personal experiment.</p><a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a></article>
+        <!-- EDIT: Mission 001 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 001</span>
+          <h3>Laboratory Task 01</h3>
+          <p>Write a short description of your first laboratory activity here.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
+
+        <!-- EDIT: Mission 002 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 002</span>
+          <h3>Laboratory Task 02</h3>
+          <p>Add the topic, objective, or a short summary of this activity.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
+
+        <!-- EDIT: Mission 003 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 003</span>
+          <h3>Laboratory Task 03</h3>
+          <p>Replace this placeholder with details about your next task.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
+
+        <!-- EDIT: Mission 004 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 004</span>
+          <h3>Laboratory Task 04</h3>
+          <p>Include a brief explanation and link to your submitted work.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
+
+        <!-- EDIT: Mission 005 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 005</span>
+          <h3>Laboratory Task 05</h3>
+          <p>Use this card for another coding exercise or laboratory output.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
+
+        <!-- EDIT: Mission 006 -->
+        <article class="panel lab-card reveal">
+          <span class="lab-number">MISSION 006</span>
+          <h3>Bonus Mission</h3>
+          <p>Showcase an extra project, achievement, or personal experiment.</p>
+          <a href="#" target="_blank" rel="noopener">VIEW TASK ↗</a>
+        </article>
       </div>
     </section>
 
+    <!-- =====================================================================
+         CONTACT SECTION (EDIT: EMAIL, GITHUB USERNAME & LOCATION)
+         ===================================================================== -->
     <section id="contact">
-      <div class="section-head reveal"><div class="eyebrow">03 / SEND A MESSAGE</div><h2>Contact <span class="akatsuki">Me</span></h2><p>Have a project, question, or collaboration in mind?</p></div>
+      <div class="section-head reveal">
+        <div class="eyebrow">03 / SEND A MESSAGE</div>
+        <h2>Contact <span class="akatsuki">Me</span></h2>
+        <p>Have a project, question, or collaboration in mind?</p>
+      </div>
+
       <div class="contact-grid">
-        <article class="panel reveal"><h3>Let's Connect</h3><p>Feel free to reach out for study collaborations, coding projects, or feedback on my work.</p></article>
-        <div class="contact-list reveal"><div class="contact-item"><b>EMAIL</b> your.email@example.com</div><div class="contact-item"><b>GITHUB</b> github.com/yourusername</div><div class="contact-item"><b>LOCATION</b> Philippines</div></div>
+        <article class="panel reveal">
+          <h3>Let's Connect</h3>
+          <p>Feel free to reach out for study collaborations, coding projects, or feedback on my work.</p>
+        </article>
+
+        <!-- EDIT: Replace placeholder contact values below -->
+        <div class="contact-list reveal">
+          <div class="contact-item"><b>EMAIL</b> markusydv@gmail.com </div>
+          <div class="contact-item"><b>GITHUB</b> github.com/YU4NDV </div>
+          <div class="contact-item"><b>LOCATION</b> Philippines</div>
+        </div>
       </div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> MARKUS YUAN D. VINDUA</span><span>BUILT WITH <span class="akatsuki">WILL OF FIRE</span> 🔥</span></footer>
+
+  <footer>
+    <span>© <span id="year"></span> MARKUS YUAN D. VINDUA</span>
+    <span>BUILT WITH THE <span class="akatsuki">WILL OF FIRE</span> 🔥</span>
+  </footer>
 
   <script>
-    // Intro Dual Itachi Sharingan Activation Animation & Exit
+    /* =========================================================================
+       A. SHARINGAN SOUND EFFECTS (WEB AUDIO API)
+       ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSharinganSound(mode = 'activate') {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (mode === 'intro') {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const subGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        sub.type = 'sine';
+
+        osc1.frequency.setValueAtTime(220, now);
+        osc1.frequency.exponentialRampToValueAtTime(980, now + 0.16);
+        osc1.frequency.exponentialRampToValueAtTime(340, now + 0.55);
+
+        osc2.frequency.setValueAtTime(330, now);
+        osc2.frequency.exponentialRampToValueAtTime(1320, now + 0.18);
+        osc2.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+
+        sub.frequency.setValueAtTime(115, now);
+        sub.frequency.exponentialRampToValueAtTime(42, now + 0.55);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(800, now);
+        filter.frequency.exponentialRampToValueAtTime(2600, now + 0.18);
+        filter.Q.value = 3.5;
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.26, now + 0.03);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        sub.start(now);
+        osc1.stop(now + 0.6);
+        osc2.stop(now + 0.6);
+        sub.stop(now + 0.62);
+      } else if (mode === 'activate') {
+        const freqs = [260, 520, 780, 1040];
+        freqs.forEach((base, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(base, now + idx * 0.025);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.65, now + 0.36 + idx * 0.025);
+
+          g.gain.setValueAtTime(0.001, now + idx * 0.025);
+          g.gain.linearRampToValueAtTime(0.09, now + 0.06 + idx * 0.025);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.42 + idx * 0.025);
+
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.025);
+          osc.stop(now + 0.45 + idx * 0.025);
+        });
+      } else {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.28);
+
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.12, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+    }
+
+    /* =========================================================================
+       B. INTRO DISMISS & HERO SHARINGAN TOGGLE
+       ========================================================================= */
     const mangekyoGate = document.getElementById('mangekyoGate');
     let gateDismissed = false;
-    function dismissMangekyo(){
-      if(gateDismissed) return;
+
+    function dismissMangekyo() {
+      if (gateDismissed) return;
       gateDismissed = true;
+      playSharinganSound('intro');
       mangekyoGate.classList.add('activating');
       window.setTimeout(() => {
         mangekyoGate.classList.add('leave');
         window.setTimeout(() => mangekyoGate.remove(), 800);
       }, 720);
     }
+
     mangekyoGate.addEventListener('click', dismissMangekyo);
-    document.addEventListener('keydown', event => {
-      if((event.key === 'Enter' || event.key === ' ') && !gateDismissed){
+    document.addEventListener('keydown', (event) => {
+      if ((event.key === 'Enter' || event.key === ' ') && !gateDismissed) {
         event.preventDefault();
         dismissMangekyo();
       }
     });
 
-    // Hero Interactive Sharingan Toggle (3-Tomoe <-> Madara Eternal Mangekyo)
     const madaraEye = document.getElementById('madaraEye');
     const eyeStatus = document.getElementById('eyeStatus');
+
     madaraEye.addEventListener('click', () => {
       const isActive = madaraEye.classList.toggle('active');
       madaraEye.setAttribute('aria-pressed', String(isActive));
+      playSharinganSound(isActive ? 'activate' : 'deactivate');
       eyeStatus.textContent = isActive
         ? 'MADARA MANGEKYŌ ACTIVE · CLICK TO DEACTIVATE'
         : 'SHARINGAN · CLICK TO ACTIVATE';
     });
 
+    /* =========================================================================
+       C. FOOTER YEAR, MOBILE MENU & SCROLL REVEAL
+       ========================================================================= */
     document.getElementById('year').textContent = new Date().getFullYear();
-    const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    }), {threshold: .12});
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
 </body>
 </html>
