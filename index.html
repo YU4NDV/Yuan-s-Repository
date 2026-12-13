@@ -116,7 +116,6 @@
       z-index: -1;
     }
 
-    /* Subtle Akatsuki-inspired drifting clouds */
     .akatsuki-cloud {
       position: absolute;
       width: clamp(180px, 22vw, 310px);
@@ -153,7 +152,6 @@
       animation: cloudFloat 24s ease-in-out infinite;
     }
 
-    /* Rising crimson chakra embers */
     .ember {
       position: absolute;
       bottom: -24px;
@@ -178,7 +176,6 @@
     .ember.e11 { left: 40%; width: 3px; height: 3px; --dur: 18s; --delay: -13s; --drift: 45px; }
     .ember.e12 { left: 62%; width: 4px; height: 4px; --dur: 11.5s; --delay: -9s; --drift: -32px; }
 
-    /* Drifting dark crow feathers (Itachi motif) */
     .feather {
       position: absolute;
       top: -60px;
@@ -412,7 +409,6 @@
       box-shadow: 0 12px 30px rgba(213, 31, 50, 0.25);
     }
 
-    /* Interactive Sharingan Chamber */
     .eye-wrap {
       display: flex;
       flex-direction: column;
@@ -423,7 +419,6 @@
       gap: 24px;
     }
 
-    /* Ambient crimson chakra halo behind the hero eye */
     .eye-wrap::before {
       content: "";
       position: absolute;
@@ -442,7 +437,6 @@
       background: radial-gradient(circle, rgba(255, 24, 52, 0.48) 0%, rgba(185, 6, 28, 0.24) 48%, transparent 74%);
     }
 
-    /* Rotating outer chakra ritual ring */
     .eye-wrap::after {
       content: "";
       position: absolute;
@@ -501,7 +495,6 @@
       overflow: visible;
     }
 
-    /* Smooth dramatic morph & spin transition: Itachi MS <-> Madara EMS */
     .madara-btn .tomoe-layer,
     .madara-btn .madara-layer {
       transform-origin: 250px 250px;
@@ -538,7 +531,6 @@
       animation: spin 15s 0.72s linear infinite;
     }
 
-    /* Subtle crimson flash & chakra shockwave rings on activation */
     .madara-btn .pulse-ring {
       transform-origin: 250px 250px;
       opacity: 0;
@@ -658,7 +650,6 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
     }
 
-    /* Subtle crimson sheen line along card top */
     .panel::after {
       content: "";
       position: absolute;
@@ -733,22 +724,22 @@
       color: var(--muted);
     }
 
-    /* Lab Task Mission Cards */
+    /* Lab Task Mission Cards - 4 Horizontal Columns on Desktop */
     .labs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
     }
 
     .lab-card {
       position: relative;
       overflow: hidden;
-      min-height: 235px;
+      min-height: 250px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
     }
 
-    /* Subtle Sharingan-ring watermark in card corner */
     .lab-card::before {
       content: "";
       position: absolute;
@@ -786,11 +777,12 @@
 
     .lab-card h3 {
       margin: 14px 0 8px;
+      font-size: 1.12rem;
     }
 
     .lab-card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       flex: 1;
     }
 
@@ -1144,6 +1136,10 @@
     /* =========================================================================
        6. RESPONSIVE BREAKPOINTS & REDUCED MOTION
        ========================================================================= */
+    @media (max-width: 1120px) {
+      .labs { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 850px) {
       .hero {
         grid-template-columns: 1fr;
@@ -1154,7 +1150,6 @@
       .hero p { margin: auto; }
       .actions { justify-content: center; }
       .eye-wrap { min-height: 360px; }
-      .labs { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 600px) {
@@ -1219,7 +1214,6 @@
        AMBIENT BACKGROUND STAGE (AKATSUKI CLOUDS, EMBERS & CROW FEATHERS)
        ======================================================================= -->
   <div class="ambient-stage" aria-hidden="true">
-    <!-- Subtle Akatsuki-inspired drifting clouds -->
     <svg class="akatsuki-cloud c1" viewBox="0 0 260 130" fill="none">
       <path d="M52 104 C24 104 12 86 18 66 C23 50 40 42 56 46 C62 24 88 12 114 20 C128 24 136 34 140 44 C154 32 178 30 196 42 C214 54 218 76 206 92 C196 104 178 108 162 104 L52 104 Z" fill="#1b050b" stroke="#ff2b45" stroke-width="4" stroke-linejoin="round"/>
       <path d="M84 52 C92 40 110 40 116 52 C121 62 112 74 100 72" stroke="#ff2b45" stroke-width="3.2" stroke-linecap="round"/>
@@ -1237,7 +1231,6 @@
       <path d="M84 52 C92 40 110 40 116 52 C121 62 112 74 100 72" stroke="#ff2b45" stroke-width="3.2" stroke-linecap="round"/>
     </svg>
 
-    <!-- Drifting Itachi crow feathers -->
     <svg class="feather f1" viewBox="0 0 36 72" fill="none">
       <path d="M22 4 C32 18 32 42 18 62 C12 46 8 28 16 10 C18 6 20 4 22 4 Z" fill="#130f18" stroke="rgba(255,53,73,0.34)" stroke-width="1.2"/>
       <path d="M21 6 C19 26 17 46 15 68" stroke="rgba(255,95,112,0.4)" stroke-width="1.2" stroke-linecap="round"/>
@@ -1255,7 +1248,6 @@
       <path d="M21 6 C19 26 17 46 15 68" stroke="rgba(255,95,112,0.4)" stroke-width="1.2" stroke-linecap="round"/>
     </svg>
 
-    <!-- Rising glowing embers -->
     <span class="ember e1"></span>
     <span class="ember e2"></span>
     <span class="ember e3"></span>
@@ -1271,7 +1263,7 @@
   </div>
 
   <!-- =======================================================================
-       INTRO SCREEN: DUAL ITACHI MANGEKYO SHARINGAN EYES (NO EDIT NEEDED)
+       INTRO SCREEN: DUAL ITACHI MANGEKYO SHARINGAN EYES
        ======================================================================= -->
   <div class="mangekyo-gate" id="mangekyoGate" aria-label="Mangekyo Sharingan intro">
     <div class="mangekyo-pair" aria-hidden="true">
@@ -1295,10 +1287,8 @@
               <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </linearGradient>
           </defs>
-          <!-- Outer limbal ring & crimson iris -->
           <circle cx="250" cy="250" r="236" fill="url(#itachiRedL)" stroke="#070507" stroke-width="20"/>
           <circle cx="250" cy="250" r="222" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="14"/>
-          <!-- Subtle iris striations -->
           <g stroke="rgba(40,0,6,0.28)" stroke-width="2.5" stroke-linecap="round">
             <line x1="250" y1="32" x2="250" y2="90"/>
             <line x1="250" y1="410" x2="250" y2="468"/>
@@ -1309,7 +1299,6 @@
             <line x1="404" y1="96" x2="362" y2="138"/>
             <line x1="138" y1="362" x2="96" y2="404"/>
           </g>
-          <!-- Itachi Mangekyo 3-blade pinwheel -->
           <g class="itachi-blades">
             <g fill="#070507">
               <path d="M 218 228 C 180 150, 204 68, 294 22 C 252 80, 255 152, 285 224 Z"/>
@@ -1319,7 +1308,6 @@
             </g>
             <circle cx="250" cy="250" r="28" fill="url(#itachiCoreL)" stroke="#070507" stroke-width="4"/>
           </g>
-          <!-- Glossy eye reflection -->
           <path d="M 118 148 A 165 165 0 0 1 226 84 A 195 195 0 0 0 138 164 Z" fill="url(#itachiSpecL)" opacity="0.55"/>
           <circle cx="154" cy="154" r="12" fill="#ffffff" opacity="0.28"/>
           <circle cx="338" cy="346" r="6" fill="#ffffff" opacity="0.18"/>
@@ -1441,12 +1429,10 @@
               </linearGradient>
             </defs>
 
-            <!-- Base Iris & Dark Outer Limbal Ring -->
             <circle cx="250" cy="250" r="236" fill="url(#madaraRedGrad)" stroke="#070507" stroke-width="20"/>
             <circle cx="250" cy="250" r="222" fill="none" stroke="rgba(0,0,0,0.46)" stroke-width="14"/>
             <circle class="iris-surge" cx="250" cy="250" r="222" fill="url(#irisSurgeGrad)"/>
 
-            <!-- Delicate Iris Fibers for Depth -->
             <g stroke="rgba(35,0,5,0.26)" stroke-width="2.4" stroke-linecap="round">
               <line x1="250" y1="30" x2="250" y2="86"/>
               <line x1="250" y1="414" x2="250" y2="470"/>
@@ -1466,7 +1452,6 @@
               <line x1="46" y1="164" x2="96" y2="186"/>
             </g>
 
-            <!-- Initial / Default State: Itachi Uchiha's Mangekyo Sharingan -->
             <g class="tomoe-layer">
               <g class="itachi-hero-spin">
                 <g fill="#070507">
@@ -1479,49 +1464,41 @@
               </g>
             </g>
 
-            <!-- Activated State: Madara Uchiha's Eternal Mangekyo Sharingan (EMS) -->
             <g class="madara-layer">
               <g class="madara-spin">
-                <!-- Izuna's 3 sharp straight bars radiating from center to outer limbal ring -->
                 <g fill="#070507">
                   <path d="M 239 250 L 236 18 L 264 18 L 261 250 Z"/>
                   <path d="M 239 250 L 236 18 L 264 18 L 261 250 Z" transform="rotate(120 250 250)"/>
                   <path d="M 239 250 L 236 18 L 264 18 L 261 250 Z" transform="rotate(240 250 250)"/>
                 </g>
 
-                <!-- Madara's sweeping outer connecting arcs linking the 3 circular lobes -->
                 <g fill="none" stroke="#070507" stroke-width="23" stroke-linecap="round">
                   <path d="M 250 102 A 148 148 0 0 1 378.2 324"/>
                   <path d="M 250 102 A 148 148 0 0 1 378.2 324" transform="rotate(120 250 250)"/>
                   <path d="M 250 102 A 148 148 0 0 1 378.2 324" transform="rotate(240 250 250)"/>
                 </g>
 
-                <!-- Madara's 3 bold crimson-cored circular lobes -->
                 <g>
                   <circle cx="250" cy="144" r="42" fill="url(#emsLobeGrad)" stroke="#070507" stroke-width="20"/>
                   <circle cx="250" cy="144" r="42" fill="url(#emsLobeGrad)" stroke="#070507" stroke-width="20" transform="rotate(120 250 250)"/>
                   <circle cx="250" cy="144" r="42" fill="url(#emsLobeGrad)" stroke="#070507" stroke-width="20" transform="rotate(240 250 250)"/>
                 </g>
 
-                <!-- Intersecting center-to-outer straight bar tips (sharp EMS fusion detail) -->
                 <g fill="#070507">
                   <path d="M 244 250 L 243 19 L 257 19 L 256 250 Z"/>
                   <path d="M 244 250 L 243 19 L 257 19 L 256 250 Z" transform="rotate(120 250 250)"/>
                   <path d="M 244 250 L 243 19 L 257 19 L 256 250 Z" transform="rotate(240 250 250)"/>
                 </g>
 
-                <!-- Central Pupil Ring -->
                 <circle cx="250" cy="250" r="38" fill="#070507"/>
                 <circle cx="250" cy="250" r="11" fill="#d91124"/>
               </g>
             </g>
 
-            <!-- Specular Eye Gloss (sits above spinning layers for realism) -->
             <path d="M 116 146 A 168 168 0 0 1 228 82 A 196 196 0 0 0 138 162 Z" fill="url(#heroSpecGrad)" opacity="0.52"/>
             <circle cx="152" cy="152" r="13" fill="#ffffff" opacity="0.3"/>
             <circle cx="340" cy="346" r="6" fill="#ffffff" opacity="0.2"/>
 
-            <!-- Activation Energy Rings -->
             <circle class="pulse-ring" cx="250" cy="250" r="236" fill="none" stroke="#ff2b4a" stroke-width="7"/>
             <circle class="pulse-ring-outer" cx="250" cy="250" r="246" fill="none" stroke="#ff3b56" stroke-width="4"/>
           </svg>
@@ -1533,7 +1510,7 @@
     </header>
 
     <!-- =====================================================================
-         ABOUT SECTION (EDIT: YOUR STORY & SHINOBI PROFILE DETAILS)
+         ABOUT SECTION
          ===================================================================== -->
     <section id="about">
       <div class="section-head reveal">
@@ -1545,13 +1522,11 @@
       <div class="about-grid">
         <article class="panel reveal">
           <h3>My Story</h3>
-          <!-- EDIT: Customize your introduction below -->
           <p>I'm <b>Markus Yuan D. Vindua</b>, an IT student building my technical foundation one task at a time. I enjoy learning how systems work, solving algorithmic problems, and turning ideas into practical projects. This portfolio serves as my mission log.</p>
         </article>
 
         <article class="panel reveal">
           <h3>Shinobi Profile</h3>
-          <!-- EDIT: Update your affiliation, rank, specialty, and current mission -->
           <p>
             <b class="akatsuki">Affiliation:</b> BS Information Technology<br>
             <b class="akatsuki">Rank:</b> S Class IT Student<br>
@@ -1568,7 +1543,7 @@
     </section>
 
     <!-- =====================================================================
-         LABORATORY TASKS (EDIT: TITLES, DESCRIPTIONS & REPO/TASK LINKS)
+         LABORATORY TASKS (HORIZONTAL 4-CARD ROW)
          ===================================================================== -->
     <section id="labs">
       <div class="section-head reveal">
@@ -1578,7 +1553,7 @@
       </div>
 
       <div class="labs" id="labGrid">
-        <!-- EDIT: Mission 001 -->
+        <!-- Mission 001 -->
         <article class="panel lab-card reveal">
           <span class="lab-number">MISSION 001</span>
           <h3>Laboratory Task 01</h3>
@@ -1586,32 +1561,34 @@
           <a class="task-link" href="MIDTERM/Midterm Labtask 1.pdf" target="_blank">View Task &gt;</a>
         </article>
 
-        <!-- EDIT: Mission 002 -->
+        <!-- Mission 002 -->
         <article class="panel lab-card reveal">
           <span class="lab-number">MISSION 002</span>
           <h3>Laboratory Task 02</h3>
           <p>A practical Java coding task built around three-dimensional arrays, nested loops for storing multi-layer scores, and automatic average calculations for students, subjects, and sections.</p>
-           <a class="task-link" href="MIDTERM/Midterm Labtask 2.pdf" target="_blank">View Task &gt;</a>
+          <a class="task-link" href="MIDTERM/Midterm Labtask 2.pdf" target="_blank">View Task &gt;</a>
         </article>
 
-        <!-- EDIT: Mission 003 -->
+        <!-- Mission 003 -->
         <article class="panel lab-card reveal">
           <span class="lab-number">MISSION 003</span>
           <h3>Laboratory Task 03</h3>
-          <p>A hands-on Java coding task centered on splitting code into `void` and return methods, passing multiple values between methods, and using conditions to handle student info, grade averages, pass/fail status, and letter or number grade equivalents.</p>
-           <a class="task-link" href="MIDTERM/Midterm Labtask 3.pdf" target="_blank">View Task &gt;</a>
+          <p>A hands-on Java coding task centered on splitting code into <code>void</code> and return methods, passing multiple values between methods, and using conditions to handle student info, grade averages, pass/fail status, and letter or number grade equivalents.</p>
+          <a class="task-link" href="MIDTERM/Midterm Labtask 3.pdf" target="_blank">View Task &gt;</a>
         </article>
 
-        <!-- EDIT: Mission 004 -->
+        <!-- Mission 004 -->
         <article class="panel lab-card reveal">
           <span class="lab-number">MISSION 004</span>
           <h3>Laboratory Task 04</h3>
-          <p>A hands-on Java coding task centered on writing a recursive method and using `try-catch-finally` error checks to add all whole numbers across a range while keeping numbers within two digits and stopping endless loops.</p>
-           <a class="task-link" href="MIDTERM/Midterm Labtask 4.pdf" target="_blank">View Task &gt;</a>
+          <p>A hands-on Java coding task centered on writing a recursive method and using <code>try-catch-finally</code> error checks to add all whole numbers across a range while keeping numbers within two digits and stopping endless loops.</p>
+          <a class="task-link" href="MIDTERM/Midterm Labtask 4.pdf" target="_blank">View Task &gt;</a>
         </article>
-        
+      </div>
+    </section>
+
     <!-- =====================================================================
-         CONTACT SECTION (EDIT: EMAIL, GITHUB USERNAME & LOCATION)
+         CONTACT SECTION
          ===================================================================== -->
     <section id="contact">
       <div class="section-head reveal">
@@ -1626,11 +1603,10 @@
           <p>Feel free to reach out for study collaborations, coding projects, or feedback on my work.</p>
         </article>
 
-        <!-- EDIT: Replace placeholder contact values below -->
         <div class="contact-list reveal">
-          <div class="contact-item"><b>EMAIL</b> markusydv@gmail.com </div>
-          <div class="contact-item"><b>GITHUB</b> github.com/YU4NDV </div>
-          <div class="contact-item"><b>INSTAGRAM</b> @yu4ndv </div>
+          <a class="contact-item" href="mailto:markusydv@gmail.com"><b>EMAIL</b> markusydv@gmail.com</a>
+          <a class="contact-item" href="https://github.com/YU4NDV" target="_blank" rel="noopener noreferrer"><b>GITHUB</b> github.com/YU4NDV</a>
+          <a class="contact-item" href="https://instagram.com/yu4ndv" target="_blank" rel="noopener noreferrer"><b>INSTAGRAM</b> @yu4ndv</a>
         </div>
       </div>
     </section>
@@ -1678,7 +1654,6 @@
       if (!ctx) return;
       const now = ctx.currentTime;
 
-      // Master bus with gentle compression and anime-style echoing tail
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.8, now);
 
@@ -1715,7 +1690,6 @@
         const isIntro = mode === 'intro';
         const dur = isIntro ? 1.35 : 1.05;
 
-        // 1. Iconic sharp, eerie crystalline Sharingan ringing chime (detuned metallic shimmer)
         const chimeFreqs = isIntro
           ? [1396.9, 1424.5, 2093.0, 2793.8]
           : [1568.0, 1598.5, 2349.3, 3135.9];
@@ -1725,7 +1699,6 @@
           const gain = ctx.createGain();
           osc.type = idx < 2 ? 'sine' : 'triangle';
 
-          // Subtle pitch snap upward into haunting ringing hold
           osc.frequency.setValueAtTime(freq * 0.88, now);
           osc.frequency.exponentialRampToValueAtTime(freq * 1.02, now + 0.055);
           osc.frequency.exponentialRampToValueAtTime(freq * 0.992, now + dur);
@@ -1742,7 +1715,6 @@
           osc.stop(now + dur + 0.05);
         });
 
-        // 2. Hypnotic rotating Sharingan "shhhwiiing" filtered noise whoosh
         const noise = ctx.createBufferSource();
         noise.buffer = getNoiseBuffer(ctx);
 
@@ -1764,7 +1736,6 @@
         noise.start(now);
         noise.stop(now + 0.68);
 
-        // 3. Eerie genjutsu spinning harmonic wobble (FM-modulated mid shimmer)
         const carrier = ctx.createOscillator();
         const mod = ctx.createOscillator();
         const modGain = ctx.createGain();
@@ -1795,7 +1766,6 @@
         mod.stop(now + dur);
         carrier.stop(now + dur);
 
-        // 4. Deep resonant chakra pulse & impact thrum
         const sub = ctx.createOscillator();
         const subGain = ctx.createGain();
         sub.type = 'sine';
@@ -1811,7 +1781,6 @@
         sub.start(now);
         sub.stop(now + 0.9);
       } else {
-        // Deactivation: smooth descending chakra recoil + soft whoosh fade
         const osc = ctx.createOscillator();
         const overtone = ctx.createOscillator();
         const g = ctx.createGain();
@@ -1843,7 +1812,6 @@
         osc.stop(now + 0.42);
         overtone.stop(now + 0.36);
 
-        // Soft reverse whoosh
         const noise = ctx.createBufferSource();
         noise.buffer = getNoiseBuffer(ctx);
         const lp = ctx.createBiquadFilter();
@@ -1928,10 +1896,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
-### Key Highlights of This Page
-* **Dual Mangekyō Intro Overlay:** Displays animated Itachi Mangekyō Sharingan eyes that spin and zoom out when clicked or triggered with `Enter`/`Space`[cite: 1].
-* **Interactive Hero Sharingan Toggle:** Morphs between Itachi's Mangekyō Sharingan and Madara's Eternal Mangekyō Sharingan while shifting ambient glow effects[cite: 1].
-* **Web Audio API Sound Synthesis:** Generates activation chimes, whooshes, and recoil sounds in real time without external audio files[cite: 1].
-* **Portfolio Sections:** Includes **About**, **Laboratory Tasks** (6 mission cards), and **Contact** with scroll-reveal animations and a responsive mobile menu[cite: 1].
